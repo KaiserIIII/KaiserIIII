@@ -30,6 +30,11 @@ I build software for real engineering problems, then test what breaks.
 
 ### 01 / Selected work · 代表作品
 
+**[VideoSave / 视频快存](https://github.com/KaiserIIII/videosave)** · [Product site / 产品官网](https://kaiseriiii.github.io/videosave/)
+
+An MIT-licensed browser and desktop media downloader I built, with local HLS and DASH resume, completed-file verification, and a local MCP server.
+我开发的 MIT 开源媒体下载工具，支持本机 HLS 和 DASH 续传、成片校验及 MCP 调用。
+
 <table>
   <tr>
     <td width="50%" valign="top">
