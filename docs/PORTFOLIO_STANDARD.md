@@ -36,3 +36,7 @@ Selected ordering: VideoSave, CardCraft, Zhixu, Construction Cost Analyzer, WiFi
 ## 4. Review cadence / 持续改进
 
 At each meaningful release, check stale facts and source links, mobile scanning, visual consistency and direct evidence. Preserve deep links. Prefer fewer complete cases over more unfinished cards. Manual visual and assistive-technology reviews remain explicit follow-up gates; no invented quality score.
+
+## 5. Release closure
+
+The 320px layout and no-JavaScript evidence links are covered by browser acceptance. Product screenshot links point to existing public repository artifacts, not invented mockups; they are opt-in links rather than remote images loaded by the portfolio. Browser CI records local navigation/paint timings as a laboratory artifact, not a real-user Core Web Vitals result. Capture selected-work desktop/mobile screenshots and inspect them before making visual-quality claims.

@@ -55,6 +55,10 @@ class EditorialVisualTests(unittest.TestCase):
             self.assertIn('data-feature-note="'+id+'"',html)
             self.assertIn('?case='+id,readme)
         self.assertEqual(html.count('data-project-card='),7)
+        self.assertEqual(html.count('class="project-shot"'),3)
+        for path in ("videosave/blob/v1.3.3/docs/screenshots/console-desktop.png","zhixu/blob/main/docs/images/workflow.jpg","construction-cost-analyzer/blob/main/docs/images/workspace.jpg"):
+            self.assertIn(path,html)
+            self.assertIn(path,readme)
         self.assertIn("assets/profile-hero.svg",readme)
         self.assertNotIn("portrait-motion.gif",readme)
         for name in ("VideoSave","LangBot Pipeline"):

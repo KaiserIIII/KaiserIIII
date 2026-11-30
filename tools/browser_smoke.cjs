@@ -346,6 +346,26 @@ async function check(){
     await mobile.locator('#command-close').click();
     await mobile.evaluate(()=>scrollTo(0,0));
     await mobile.screenshot({path:path.join(SHOTS,'mobile.png'),fullPage:true,animations:'disabled'});
+    // Small screens and progressive enhancement are distinct from the regular mobile run.
+    const compact=await browser.newPage({viewport:{width:320,height:700},deviceScaleFactor:1,hasTouch:true});
+    await compact.goto(ROOT,{waitUntil:'networkidle'});
+    assert.equal(await compact.locator('[data-project-card]').count(),7);
+    assert.ok(await compact.locator('[data-project-card]').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+2)));
+    assert.equal(await compact.locator('body').evaluate(n=>n.scrollWidth<=innerWidth+2),true);
+    await compact.close();
+    const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+    await nojs.goto(ROOT,{waitUntil:'load'});
+    assert.equal(await nojs.locator('[data-project-card]').count(),7);
+    assert.equal(await nojs.locator('.project-actions a:visible').count(),14);
+    assert.equal(await nojs.locator('.project-actions button:visible').count(),0);
+    assert.equal(await nojs.locator('.project-shot:visible').count(),3);
+    await nojs.close();
+    const perf=await page.evaluate(()=>{
+      const n=performance.getEntriesByType('navigation')[0];
+      const paint=performance.getEntriesByType('paint').map(p=>({name:p.name,startTime:Math.round(p.startTime)}));
+      return {domContentLoadedMs:Math.round(n.domContentLoadedEventEnd),loadMs:Math.round(n.loadEventEnd),paint,localOnly:performance.getEntriesByType('resource').every(x=>x.name.startsWith(location.origin)||x.name.startsWith('data:'))};
+    });
+    fs.writeFileSync(path.join(SHOTS,'lab-navigation.json'),JSON.stringify(perf,null,2)+'\n');
     const reduced=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
     reduced.on('pageerror',e=>failures.push('reduced '+e.message));
     await reduced.goto(ROOT,{waitUntil:'networkidle',timeout:20000});

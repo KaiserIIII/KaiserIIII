@@ -26,6 +26,8 @@ Seven representative projects, each with inspectable evidence and a stated scope
 | **[LangBot Pipeline](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline)**<br>Python · SQLite · SHA-256<br>Installable plugin / 可安装插件<br>Version-aware attachment ingestion / 版本感知附件解析 | [Library + parser plugin / 公开库与解析插件](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline/tree/main/langbot_plugin) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=langbot)<br><sub>Vision needs a configured callback. / 图片理解需要配置视觉回调。</sub> |
 | **[MigrationWitness](https://github.com/KaiserIIII/migrationwitness)**<br>PostgreSQL · SQL · Python<br>Reproduced failure / 真实故障复现<br>Migration privilege regression / 迁移权限回归 | [PostgreSQL 16/17 experiments / 实验与对照](https://github.com/KaiserIIII/migrationwitness/blob/main/PG_OSC_197_RESULTS.md) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=migrationwitness)<br><sub>Specific regression, not every migration tool. / 针对特定工具和问题。</sub> |
 
+**Product views / 真实产品界面:** [VideoSave desktop](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/screenshots/console-desktop.png) · [Zhixu workflow](https://github.com/KaiserIIII/zhixu/blob/main/docs/images/workflow.jpg) · [Cost Analyzer workspace](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/images/workspace.jpg). Screenshots are source artifacts, not benchmark results.
+
 <details>
 <summary><b>Verification workflows / 持续集成</b></summary>
 
