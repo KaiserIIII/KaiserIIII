@@ -57,7 +57,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: visual-acceptance-screenshots
-          path: qa-shots/*.png
+          path: |
+            qa-shots/*.png
+            qa-shots/*.json
           if-no-files-found: ignore
       - name: Regenerate profile animation
         run: |

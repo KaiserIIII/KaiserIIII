@@ -13,6 +13,18 @@ async function check(){
     page.on('pageerror',e=>{failures.push('desktop '+e.message);console.error('Desktop runtime error:',e.stack||e.message);});
     const response=await page.goto(ROOT,{waitUntil:'networkidle',timeout:20000});
     assert.equal(response.status(),200);
+    // Capture a fresh-context first load before repeated deep links and cached resources.
+    const firstLoad=await page.evaluate(()=>{
+      const nav=performance.getEntriesByType('navigation')[0];
+      const local=performance.getEntriesByType('resource').filter(x=>x.name.startsWith(location.origin));
+      const bytes=x=>x.decodedBodySize||x.encodedBodySize||0;
+      return {domContentLoadedMs:Math.round(nav.domContentLoadedEventEnd),loadMs:Math.round(nav.loadEventEnd),paint:performance.getEntriesByType('paint').map(p=>({name:p.name,startTime:Math.round(p.startTime)})),decodedBytes:bytes(nav)+local.reduce((sum,x)=>sum+bytes(x),0),scripts:local.filter(x=>x.initiatorType==='script').length,localOnly:performance.getEntriesByType('resource').every(x=>x.name.startsWith(location.origin)||x.name.startsWith('data:'))};
+    });
+    assert.ok(firstLoad.scripts>=9,'First-load resource timings must include the local scripts');
+    assert.ok(firstLoad.localOnly,'Portfolio must not load third-party resources');
+    assert.ok(firstLoad.decodedBytes<280000,'First-load decoded budget exceeded: '+firstLoad.decodedBytes);
+    fs.writeFileSync(path.join(SHOTS,'lab-navigation.json'),JSON.stringify(firstLoad,null,2)+'\n');
+    console.log('Fresh-context local navigation:',JSON.stringify(firstLoad));
     await page.locator('.archive-row').first().waitFor({timeout:10000}).catch(error=>{throw new Error('Portfolio boot failed: '+failures.join('; ')+' / '+error.message);});
     assert.equal(await page.locator('.archive-row').count(),12);
     assert.match(await page.locator('h1').innerText(),/I like making things/);
@@ -360,12 +372,6 @@ async function check(){
     assert.equal(await nojs.locator('.project-actions button:visible').count(),0);
     assert.equal(await nojs.locator('.project-shot:visible').count(),3);
     await nojs.close();
-    const perf=await page.evaluate(()=>{
-      const n=performance.getEntriesByType('navigation')[0];
-      const paint=performance.getEntriesByType('paint').map(p=>({name:p.name,startTime:Math.round(p.startTime)}));
-      return {domContentLoadedMs:Math.round(n.domContentLoadedEventEnd),loadMs:Math.round(n.loadEventEnd),paint,localOnly:performance.getEntriesByType('resource').every(x=>x.name.startsWith(location.origin)||x.name.startsWith('data:'))};
-    });
-    fs.writeFileSync(path.join(SHOTS,'lab-navigation.json'),JSON.stringify(perf,null,2)+'\n');
     const reduced=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
     reduced.on('pageerror',e=>failures.push('reduced '+e.message));
     await reduced.goto(ROOT,{waitUntil:'networkidle',timeout:20000});
