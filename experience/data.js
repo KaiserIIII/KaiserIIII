@@ -2,10 +2,10 @@
 window.KAISER_DATA = Object.freeze({
   owner: { name: "Yue Yu", zhName: "于越", github: "https://github.com/KaiserIIII", email: "hello@kaiseriii.me" },
   domains: [
-    { id:"systems", color:"#b77559", label:{en:"Systems",zh:"系统设计"} },
-    { id:"data", color:"#738b81", label:{en:"Data & protocols",zh:"数据与协议"} },
-    { id:"verification", color:"#708aa2", label:{en:"Verification",zh:"验证与可靠性"} },
-    { id:"research", color:"#9886a1", label:{en:"Research",zh:"实验与研究"} }
+    { id:"systems", color:"#C67858", label:{en:"Systems",zh:"系统设计"} },
+    { id:"data", color:"#667D70", label:{en:"Data & protocols",zh:"数据与协议"} },
+    { id:"verification", color:"#697F98", label:{en:"Verification",zh:"验证与可靠性"} },
+    { id:"research", color:"#8A748A", label:{en:"Research",zh:"实验与研究"} }
   ],
   projects: [
     {
@@ -39,8 +39,8 @@ window.KAISER_DATA = Object.freeze({
     {
       id:"cost", name:"Construction Cost Analyzer", field:"05", group:"systems", domains:["systems","data"],
       tech:["Python","Decimal","BOQ","Cost modelling"],
-      en:{tag:"CONSTRUCTION / COMPUTING",short:"A bridge between engineering management and reproducible, auditable calculations.",story:"Quantity takeoff, unit-rate estimating, bills of quantities and development appraisal within a consistent calculation model.",focus:"Domain modelling, numerical precision and traceable assumptions.",proof:"Open calculation engine, methodology notes and browser/CLI outputs.",note:"Educational and analytical workflows; not a claim of universal regulatory compliance."},
-      zh:{tag:"工程 / 计算",short:"把工程管理知识转化为可复核、可追溯的造价计算系统。",story:"将工程量计算、单价分析、工程量清单和开发评价整合到一致的计算模型。",focus:"领域建模、数值精度及计算假设。",proof:"公开的计算引擎、方法说明及浏览器 / CLI 输出。",note:"面向学习与分析，不代表全面符合所有地区造价规范。"},
+      en:{tag:"CONSTRUCTION / COMPUTING",short:"A bridge between engineering management and reproducible, auditable calculations.",story:"Quantity takeoff, unit-rate estimating, bills of quantities and development appraisal within a consistent calculation model.",focus:"Domain modelling, numerical precision and traceable assumptions.",proof:"1,500 official ONS index observations (13 Aug 2026 release), open calculation engine and methodology notes.",note:"Educational and analytical workflows; not a claim of universal regulatory compliance."},
+      zh:{tag:"工程 / 计算",short:"把工程管理知识转化为可复核、可追溯的造价计算系统。",story:"将工程量计算、单价分析、工程量清单和开发评价整合到一致的计算模型。",focus:"领域建模、数值精度及计算假设。",proof:"1,500 条官方 ONS 指数观测值（2026-08-13 发布），公开计算引擎与方法说明。",note:"面向学习与分析，不代表全面符合所有地区造价规范。"},
       links:[{title:"Source",url:"https://github.com/KaiserIIII/construction-cost-analyzer"},{title:"Methods",url:"https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/course-methods.md"}]
     },
     {
@@ -83,7 +83,7 @@ window.KAISER_DATA = Object.freeze({
   ],
   text: {
     en: {
-      releaseTest:"fault-injected test files",releaseReceipt:"version-bound receipts",skip:"Skip to content",navWork:"Work",navMap:"Connections",navAbout:"About",navReach:"Get in touch",search:"Search",menu:"Menu",
+      shotvideosave:"Desktop console",shotzhixu:"Workflow editor",shotcost:"Estimating workspace",cardScreenshot:"Product screenshot",cardProof:"Evidence",cardScope:"Scope",cardEvidence:"Inspect evidence",cardDiagram:"Conceptual flow",cardSource:"Source",cardStatus11:"Released v1.3.3",flow110:"HTTP Range",flow111:"OPFS",flow112:"SHA-256",cardStatus01:"Playable demo",flow010:"Lobby",flow011:"Match state",flow012:"Workshop",cardStatus02:"Open-source system",flow020:"Ingest",flow021:"Retrieve",flow022:"Cite",cardStatus05:"Open-source toolkit",flow050:"Measure",flow051:"Price",flow052:"Appraise",cardStatus03:"Published desktop build",flow030:"Observe",flow031:"Inspect",flow032:"Report",cardStatus12:"Installable plugin",flow120:"Archive",flow121:"Parse",flow122:"Remember",cardStatus04:"Reproduced failure",flow040:"Migrate",flow041:"Check",flow042:"Compare",releaseTest:"fault-injected test files",releaseReceipt:"version-bound receipts",skip:"Skip to content",navWork:"Work",navMap:"Connections",navAbout:"About",navReach:"Get in touch",search:"Search",menu:"Menu",
       eyebrow:"A PERSONAL ENGINEERING NOTEBOOK   /   EST. IN CURIOSITY",
       heroA:"I like making things.",heroB:"And understanding them.",heroLead:"I'm Yue Yu (于越), an Engineering Management undergraduate at Northeast Forestry University, minoring in Computer Science & Technology.",
       heroSecond:"Software, games, engineering tools and the occasional research rabbit hole.",discover:"Explore the work",viewGithub:"Find me on GitHub",
@@ -109,7 +109,7 @@ window.KAISER_DATA = Object.freeze({
       mapProject:"Project",mapDomain:"Domain",mapStatus:"Interactive SVG with animated connections",resetDone:"Layout restored"
     },
     zh: {
-      releaseTest:"故障注入测试文件",releaseReceipt:"版本绑定收据",skip:"跳转到正文",navWork:"作品",navMap:"关系图",navAbout:"关于",navReach:"联系我",search:"搜索",menu:"菜单",
+      shotvideosave:"桌面控制台",shotzhixu:"工作流编辑器",shotcost:"造价工作台",cardScreenshot:"产品实拍",cardProof:"公开证据",cardScope:"适用边界",cardEvidence:"查看证据",cardDiagram:"概念流程",cardSource:"查看源码",cardStatus11:"已发布 v1.3.3",flow110:"分段请求",flow111:"本地检查点",flow112:"完整性校验",cardStatus01:"可玩 Demo",flow010:"房间",flow011:"对局状态",flow012:"创意工坊",cardStatus02:"开源系统",flow020:"导入",flow021:"检索",flow022:"引用",cardStatus05:"开源工具",flow050:"计量",flow051:"组价",flow052:"评价",cardStatus03:"已发布桌面版",flow030:"观测",flow031:"检查",flow032:"报告",cardStatus12:"可安装插件",flow120:"归档",flow121:"解析",flow122:"记忆",cardStatus04:"真实故障复现",flow040:"迁移",flow041:"检查",flow042:"对照",releaseTest:"故障注入测试文件",releaseReceipt:"版本绑定收据",skip:"跳转到正文",navWork:"作品",navMap:"关系图",navAbout:"关于",navReach:"联系我",search:"搜索",menu:"菜单",
       eyebrow:"个人技术手记   /   从好奇心出发",
       heroA:"喜欢做点东西。",heroB:"也想弄清它们。",heroLead:"我是于越，东北林业大学工程管理本科生，辅修计算机科学与技术。",
       heroSecond:"做软件、游戏、工程工具，也会时不时钻进一个研究问题里。",

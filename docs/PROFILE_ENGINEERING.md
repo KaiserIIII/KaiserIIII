@@ -44,3 +44,5 @@ The last command requires API access. The first two are offline and deterministi
 ## Honest limitations
 
 The private CardCraft source and other private repositories are not included in public analytics. A hosted CI pass is not a production proof. The repository evidence mapping is curated, not an algorithmic proficiency score. SVG files are static inside README: a genuinely interactive application would require a separately deployed website, not a misleading script embedded in Markdown.
+
+The current [editorial standard](PORTFOLIO_STANDARD.md) aligns the primary browser, SVG and motion palettes. The default GitHub cover is a static SVG; interactive motion lives on Pages and honors visitor preferences.

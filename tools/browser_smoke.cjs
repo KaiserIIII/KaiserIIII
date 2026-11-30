@@ -10,15 +10,34 @@ async function check(){
   const failures=[];
   try{
     const page=await browser.newPage({viewport:{width:1440,height:950},deviceScaleFactor:1});
-    page.on('pageerror',e=>failures.push('desktop '+e.message));
+    page.on('pageerror',e=>{failures.push('desktop '+e.message);console.error('Desktop runtime error:',e.stack||e.message);});
     const response=await page.goto(ROOT,{waitUntil:'networkidle',timeout:20000});
     assert.equal(response.status(),200);
-    await page.locator('.archive-row').first().waitFor();
+    // Capture a fresh-context first load before repeated deep links and cached resources.
+    const firstLoad=await page.evaluate(()=>{
+      const nav=performance.getEntriesByType('navigation')[0];
+      const local=performance.getEntriesByType('resource').filter(x=>x.name.startsWith(location.origin));
+      const bytes=x=>x.decodedBodySize||x.encodedBodySize||0;
+      return {domContentLoadedMs:Math.round(nav.domContentLoadedEventEnd),loadMs:Math.round(nav.loadEventEnd),paint:performance.getEntriesByType('paint').map(p=>({name:p.name,startTime:Math.round(p.startTime)})),decodedBytes:bytes(nav)+local.reduce((sum,x)=>sum+bytes(x),0),scripts:local.filter(x=>x.initiatorType==='script').length,localOnly:performance.getEntriesByType('resource').every(x=>x.name.startsWith(location.origin)||x.name.startsWith('data:'))};
+    });
+    assert.ok(firstLoad.scripts>=9,'First-load resource timings must include the local scripts');
+    assert.ok(firstLoad.localOnly,'Portfolio must not load third-party resources');
+    assert.ok(firstLoad.decodedBytes<280000,'First-load decoded budget exceeded: '+firstLoad.decodedBytes);
+    fs.writeFileSync(path.join(SHOTS,'lab-navigation.json'),JSON.stringify(firstLoad,null,2)+'\n');
+    console.log('Fresh-context local navigation:',JSON.stringify(firstLoad));
+    await page.locator('.archive-row').first().waitFor({timeout:10000}).catch(error=>{throw new Error('Portfolio boot failed: '+failures.join('; ')+' / '+error.message);});
     assert.equal(await page.locator('.archive-row').count(),12);
     assert.match(await page.locator('h1').innerText(),/I like making things/);
     assert.match(await page.locator('#inspector-title').innerText(),/Zhixu/);
     assert.equal(await page.locator('body').evaluate(x=>x.scrollWidth<=innerWidth+2),true,'Desktop horizontal overflow');
+    assert.equal(await page.locator('[data-project-card]').count(),7);
+    assert.deepEqual(failures,[],'No runtime errors during initial render');
+    assert.equal(await page.locator('[data-project-card] [data-feature-proof]').count(),7);
+    assert.equal(await page.locator('[data-project-card] [data-feature-note]').count(),7);
+    assert.ok(await page.locator('.project-actions button').evaluateAll(nodes=>nodes.every(n=>n.getBoundingClientRect().height>=44)));
+    await page.locator('#work').screenshot({path:path.join(SHOTS,'selected-work-desktop.png'),animations:'disabled'});
     await page.locator('[data-lang="zh"]').click();
+    assert.match(await page.locator('[data-feature-proof="videosave"]').innerText(),/故障注入/);
     assert.match(await page.locator('h1').innerText(),/喜欢做点东西/);
     assert.match(await page.locator('#inspector-focus').innerText(),/后端|数据隔离/);
     await page.locator('[data-lang="en"]').click();
@@ -272,6 +291,10 @@ async function check(){
     mobile.on('pageerror',e=>failures.push('mobile '+e.message));
     await mobile.goto(ROOT,{waitUntil:'networkidle',timeout:20000});
     await mobile.locator('.archive-row').first().waitFor();
+    assert.equal(await mobile.locator('[data-project-card]').count(),7);
+    assert.ok(await mobile.locator('.project-actions a').evaluateAll(nodes=>nodes.every(n=>n.getBoundingClientRect().height>=44)));
+    assert.ok(await mobile.locator('[data-project-card]').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+2)));
+    await mobile.locator('#work').screenshot({path:path.join(SHOTS,'selected-work-mobile.png'),animations:'disabled'});
     assert.equal(await mobile.locator('body').evaluate(x=>x.scrollWidth<=innerWidth+2),true,'Mobile horizontal overflow');
     // V7: mobile graph becomes accessible touch cards instead of a wide scrolling canvas.
     assert.equal(await mobile.locator('#graph-frame').evaluate(x=>getComputedStyle(x).display),'none');
@@ -335,6 +358,20 @@ async function check(){
     await mobile.locator('#command-close').click();
     await mobile.evaluate(()=>scrollTo(0,0));
     await mobile.screenshot({path:path.join(SHOTS,'mobile.png'),fullPage:true,animations:'disabled'});
+    // Small screens and progressive enhancement are distinct from the regular mobile run.
+    const compact=await browser.newPage({viewport:{width:320,height:700},deviceScaleFactor:1,hasTouch:true});
+    await compact.goto(ROOT,{waitUntil:'networkidle'});
+    assert.equal(await compact.locator('[data-project-card]').count(),7);
+    assert.ok(await compact.locator('[data-project-card]').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+2)));
+    assert.equal(await compact.locator('body').evaluate(n=>n.scrollWidth<=innerWidth+2),true);
+    await compact.close();
+    const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+    await nojs.goto(ROOT,{waitUntil:'load'});
+    assert.equal(await nojs.locator('[data-project-card]').count(),7);
+    assert.equal(await nojs.locator('.project-actions a:visible').count(),14);
+    assert.equal(await nojs.locator('.project-actions button:visible').count(),0);
+    assert.equal(await nojs.locator('.project-shot:visible').count(),3);
+    await nojs.close();
     const reduced=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
     reduced.on('pageerror',e=>failures.push('reduced '+e.message));
     await reduced.goto(ROOT,{waitUntil:'networkidle',timeout:20000});

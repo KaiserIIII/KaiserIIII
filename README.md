@@ -10,74 +10,32 @@ I build software for real engineering problems, then test what breaks.
 
 ---
 
-### At a glance / 成果速览
-
-| [**4.27 GiB**](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json) | [**153**](https://github.com/KaiserIIII/zhixu/blob/main/docs/verification.md) | [**1,500**](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/data-sources.md) | [**12**](https://github.com/KaiserIIII/migrationwitness/blob/main/PG_OSC_197_RESULTS.md) | [**Steam ↗**](https://store.steampowered.com/app/4338300/) |
-| :--- | :--- | :--- | :--- | :--- |
-| VideoSave fault-injected test files<br>下载故障注入测试 | Zhixu backend + frontend tests<br>知识库验证 | ONS construction index observations<br>官方建筑价格指数 | PostgreSQL migration & control runs<br>迁移与对照实验 | Playable demo<br>可试玩产品 |
-
-[![VideoSave verification](https://github.com/KaiserIIII/videosave/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/videosave/actions/workflows/verify.yml) [![Portfolio workflow](https://github.com/KaiserIIII/KaiserIIII/actions/workflows/experience.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/KaiserIIII/actions/workflows/experience.yml) [![Cost analyzer workflow](https://github.com/KaiserIIII/construction-cost-analyzer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/construction-cost-analyzer/actions/workflows/test.yml) [![Zhixu workflow](https://github.com/KaiserIIII/zhixu/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/zhixu/actions/workflows/ci.yml) [![WiFiScope workflow](https://github.com/KaiserIIII/WiFiScope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/WiFiScope/actions/workflows/ci.yml) [![MigrationWitness workflow](https://github.com/KaiserIIII/migrationwitness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/migrationwitness/actions/workflows/ci.yml)
-
-<sub>Workflow badges report hosted checks, not production readiness. Figures link to their documented scope; index observations are not completed projects.</sub>
-
-<p align="center">
-  <a href="https://kaiseriiii.github.io/KaiserIIII/" title="Open the interactive portfolio">
-    <img src="./assets/portrait-motion.gif" width="76%" alt="Yue Yu / 于越 — editorial motion portrait. Click to explore the interactive portfolio."/>
-  </a>
-</p>
-
-**Explore by interest / 按兴趣探索:** [Built environment](https://kaiseriiii.github.io/KaiserIIII/?case=cost) · [Knowledge systems](https://kaiseriiii.github.io/KaiserIIII/?case=zhixu) · [Network evidence](https://kaiseriiii.github.io/KaiserIIII/?case=wifiscope) · [Reliability lab](https://kaiseriiii.github.io/KaiserIIII/?lab=permission#lab)
+<p align="center"><a href="https://kaiseriiii.github.io/KaiserIIII/"><img src="./assets/profile-hero.svg" width="100%" alt="Yue Yu — personal engineering notebook. Open the interactive portfolio."/></a></p>
 
 ### 01 / Selected work · 代表作品
 
-**[VideoSave / 视频快存](https://github.com/KaiserIIII/videosave)** · [Product site / 产品官网](https://kaiseriiii.github.io/videosave/)
+Seven representative projects, each with inspectable evidence and a stated scope. / 七项代表作品，每项提供公开证据与适用边界。
 
-**Released v1.3.3 · 29 Nov 2026** — MIT-licensed local-first media downloader with resumable HTTP Range transfers, SHA-256 checkpoints, adaptive reconnect and a local MCP server. The release provides 11 assets; its controlled fault-injection report covers 4.27 GiB of files.
+| Project / 项目 | Evidence & scope / 证据与边界 |
+| :--- | :--- |
+| **[VideoSave](https://github.com/KaiserIIII/videosave)**<br>JavaScript · HTTP Range · MCP<br>Released v1.3.3 / 已发布<br>Resumable local media transfer / 本地媒体续传 | [11 assets; 4.27 GiB fault-injection tests / 11 个发布资产；4.27 GiB 故障注入文件](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=videosave)<br><sub>Android beta; controlled tests ≠ universal compatibility. / Android 为 Beta；测试不代表全站兼容。</sub> |
+| **[CardCraft Engineering](https://github.com/KaiserIIII/cardcraft-engineering-portfolio)**<br>Godot · Steamworks · P2P<br>Playable demo / 可玩 Demo<br>Multiplayer card game and Workshop / 联机卡牌游戏与创意工坊 | [Steam demo / 公开试玩](https://store.steampowered.com/app/4338300/) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=cardcraft)<br><sub>Full game source is private. / 完整游戏源码未公开。</sub> |
+| **[Zhixu / 知序](https://github.com/KaiserIIII/zhixu)**<br>FastAPI · RAG · SQLAlchemy<br>Open-source system / 开源系统<br>Tenant-scoped knowledge workflows / 多租户知识工作流 | [120 backend + 33 frontend tests / 153 项测试记录](https://github.com/KaiserIIII/zhixu/blob/main/docs/verification.md) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=zhixu)<br><sub>Dated fixtures, not production-scale validation. / 受控测试，不等于生产验收。</sub> |
+| **[Construction Cost Analyzer](https://github.com/KaiserIIII/construction-cost-analyzer)**<br>Python · Decimal · BOQ<br>Open-source toolkit / 开源工具<br>Auditable measurement, rates and appraisal / 计量、组价与开发评价 | [1,500 official ONS index observations / 1,500 条官方指数观测值](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/data-sources.md) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=cost)<br><sub>Educational and analytical; no universal regulatory compliance. / 学习分析用途，不代表普遍合规。</sub> |
+| **[WiFiScope](https://github.com/KaiserIIII/WiFiScope)**<br>Python · TCP/TLS · PCAP<br>Published desktop build / 已发布桌面版<br>Local network evidence / 本地网络证据 | [Windows portable release / Windows 便携版](https://github.com/KaiserIIII/WiFiScope/releases/latest) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=wifiscope)<br><sub>Physical network coverage is bounded. / 实际网络覆盖有限。</sub> |
+| **[LangBot Pipeline](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline)**<br>Python · SQLite · SHA-256<br>Installable plugin / 可安装插件<br>Version-aware attachment ingestion / 版本感知附件解析 | [Library + parser plugin / 公开库与解析插件](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline/tree/main/langbot_plugin) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=langbot)<br><sub>Vision needs a configured callback. / 图片理解需要配置视觉回调。</sub> |
+| **[MigrationWitness](https://github.com/KaiserIIII/migrationwitness)**<br>PostgreSQL · SQL · Python<br>Reproduced failure / 真实故障复现<br>Migration privilege regression / 迁移权限回归 | [PostgreSQL 16/17 experiments / 实验与对照](https://github.com/KaiserIIII/migrationwitness/blob/main/PG_OSC_197_RESULTS.md) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=migrationwitness)<br><sub>Specific regression, not every migration tool. / 针对特定工具和问题。</sub> |
 
-**2026-11-29 发布 v1.3.3**：本地优先媒体下载工具，支持断点续传、分片校验、自适应重连与 MCP。11 项发布资产，公开测试记录覆盖 4.27 GiB 故障注入文件。Android 为 Beta；受控测试不代表全站兼容。
+**Product views / 真实产品界面:** [VideoSave desktop](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/screenshots/console-desktop.png) · [Zhixu workflow](https://github.com/KaiserIIII/zhixu/blob/main/docs/images/workflow.jpg) · [Cost Analyzer workspace](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/images/workspace.jpg). Screenshots are source artifacts, not benchmark results.
 
-[Release / 版本下载](https://github.com/KaiserIIII/videosave/releases/tag/v1.3.3) · [Integrity report / 完整性记录](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json) · [Interactive architecture / 系统拆解](https://kaiseriiii.github.io/KaiserIIII/?case=videosave)
+<details>
+<summary><b>Verification workflows / 持续集成</b></summary>
 
-**[LangBot Unified Attachment Pipeline](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline)** — Python library and installable parser plugin for immutable file receipts, digest-bound parsing and newest-version memory. / 面向 AI 聊天附件的版本感知解析、文件溯源与记忆隔离。
+[![VideoSave verification](https://github.com/KaiserIIII/videosave/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/videosave/actions/workflows/verify.yml) [![Portfolio workflow](https://github.com/KaiserIIII/KaiserIIII/actions/workflows/experience.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/KaiserIIII/actions/workflows/experience.yml) [![Cost analyzer workflow](https://github.com/KaiserIIII/construction-cost-analyzer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/construction-cost-analyzer/actions/workflows/test.yml) [![Zhixu workflow](https://github.com/KaiserIIII/zhixu/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/zhixu/actions/workflows/ci.yml) [![WiFiScope workflow](https://github.com/KaiserIIII/WiFiScope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/WiFiScope/actions/workflows/ci.yml) [![MigrationWitness workflow](https://github.com/KaiserIIII/migrationwitness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/migrationwitness/actions/workflows/ci.yml)
 
-[Plugin / 插件说明](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline/tree/main/langbot_plugin) · [Interactive architecture / 系统拆解](https://kaiseriiii.github.io/KaiserIIII/?case=langbot)
+Workflow badges report hosted checks, not production readiness. / CI 通过不代表生产环境验收。
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <b><a href="https://github.com/KaiserIIII/cardcraft-engineering-portfolio">CardCraft Engineering</a></b><br/>
-      <sub>Game development · Godot · Steam</sub><br/><br/>
-      Steam demo, multiplayer state validation, Workshop integration, save migration and release workflows.<br/>
-      卡牌游戏、Steam 联机、创意工坊及发布工程。<br/><br/>
-      <a href="https://store.steampowered.com/app/4338300/">Playable Steam demo ↗</a>
-    </td>
-    <td width="50%" valign="top">
-      <b><a href="https://github.com/KaiserIIII/zhixu">Zhixu / 知序</a></b><br/>
-      <sub>Backend · FastAPI · RAG</sub><br/><br/>
-      Self-hosted knowledge system with tenant isolation, hybrid retrieval, citations and versioned workflows. 120 backend + 33 frontend tests documented.<br/>
-      多租户知识系统、检索溯源和可视化流程。<br/><br/>
-      <a href="https://github.com/KaiserIIII/zhixu/blob/main/docs/verification.md">Verification notes ↗</a>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <b><a href="https://github.com/KaiserIIII/WiFiScope">WiFiScope</a></b><br/>
-      <sub>Network protocols · Python · Desktop</sub><br/><br/>
-      Local-first network investigation built around bounded checks, PCAP evidence, and privacy-aware reporting.<br/>
-      网络调查、数据取证和本地优先工具设计。<br/><br/>
-      <a href="https://github.com/KaiserIIII/WiFiScope/releases/latest">Windows release ↗</a>
-    </td>
-    <td valign="top">
-      <b><a href="https://github.com/KaiserIIII/construction-cost-analyzer">Construction Cost Analyzer</a></b><br/>
-      <sub>Built environment · Quantification · Python</sub><br/><br/>
-      Auditable quantity takeoff, unit rates, BOQs and appraisal. 1,500 official ONS index observations; bilingual Excel and report exports.<br/>
-      从工程计量到组价和开发评价的计算工具。<br/><br/>
-      <a href="https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/course-methods.md">Methods & assumptions ↗</a>
-    </td>
-  </tr>
-</table>
-
-Take a closer look / 交互式系统拆解：[CardCraft](https://kaiseriiii.github.io/KaiserIIII/?case=cardcraft) · [Zhixu](https://kaiseriiii.github.io/KaiserIIII/?case=zhixu) · [WiFiScope](https://kaiseriiii.github.io/KaiserIIII/?case=wifiscope) · [Cost Analyzer](https://kaiseriiii.github.io/KaiserIIII/?case=cost)
+</details>
 
 Want a quick introduction? / 想快速了解我的作品？[Follow a guided story / 双语互动导览 ↗](https://kaiseriiii.github.io/KaiserIIII/?trail=verify&note=1)
 
@@ -129,3 +87,5 @@ There's also an [interactive portfolio ↗](https://kaiseriiii.github.io/KaiserI
 </details>
 
 <p align="center"><sub>Curiosity across disciplines · Build / Test / Learn</sub></p>
+
+<sub>[Editorial & engineering standard / 展示与工程规范](./docs/PORTFOLIO_STANDARD.md) · [Verification / 验证记录](https://github.com/KaiserIIII/KaiserIIII/actions)</sub>

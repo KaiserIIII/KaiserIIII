@@ -90,3 +90,7 @@ The highest-value change is a **better retrieval interaction**, not a new sectio
 Chinese natural-language phrases work through transparent curated concept signals, while English technical names match public project fields. Unrecognized queries produce zero results. No query is sent to an API or stored in the portfolio, and nothing claims access to private repositories. The site should not misrepresent these curated answers as generative AI or real-time GitHub verification.
 
 `tools/search_engine.test.cjs` verifies real bilingual queries, no-hallucination empty states, bounded input and evidence linkage. `tests/test_search.py` enforces semantic, source and script-order contracts. The Chromium acceptance suite checks that the actual interface continues to work in English, Chinese and narrow mobile layouts, alongside the existing system casebook, lab, comparison and story reader.
+
+## Current editorial standard
+
+The [Portfolio standard](PORTFOLIO_STANDARD.md) defines current acceptance, seven featured project records and the shared visual grammar. Historical version notes remain historical.

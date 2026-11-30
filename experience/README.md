@@ -18,9 +18,9 @@ The site supports an animated orbit illustration, bilingual content, keyboard-se
 
 - `index.html` — semantic structure and metadata
 - `styles.css` — responsive editorial design and reduced-motion styles
-- `data.js` — ten projects with Chinese/English copy and known public source links
+- `data.js` — twelve projects with Chinese/English copy and known public source links
 - `app.js` — rendering, graph motion, drag interactions and accessible palette
-- `blueprints.js` — six bilingual conceptual architecture journeys with explicit scope limits
+- `blueprints.js` — eight bilingual conceptual architecture journeys with explicit scope limits
 - `casebook.js` — keyboard-accessible stage diagrams, direct links, and modal interactions
 - `compare.js` — side-by-side curated comparisons, SVG connection art and shareable URL state
 - `lab-engine.js` — pure, deterministic toy models for PostgreSQL-like grant contracts and tenant-scoped lexical retrieval
@@ -30,7 +30,7 @@ The site supports an animated orbit illustration, bilingual content, keyboard-se
 
 ## Verification
 
-The source suite checks local scripts, semantic structure, public links, data boundaries and a 230 KB raw-file budget. The Chromium smoke suite checks mobile and desktop layouts, both languages, filtering, SVG drag/reset, search, stage-by-stage project exploration, reduced motion and axe-core A/AA severe accessibility findings.
+The source suite checks local scripts, semantic structure, public links, data boundaries and a 270 KB raw-file budget. The Chromium smoke suite checks mobile and desktop layouts, both languages, filtering, SVG drag/reset, search, stage-by-stage project exploration, reduced motion and axe-core A/AA severe accessibility findings.
 
 ```bash
 python3 tools/check_experience.py
@@ -39,7 +39,7 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 Browser test: `node tools/browser_smoke.cjs` with a local server and Playwright installed. See `../docs/ATELIER.md` for design constraints and evidence caveats.
 
-The profile README itself is static by GitHub design, with an animated image linking to this real, interactive Pages application.
+The profile README itself is static by GitHub design, with a static SVG linking to this real, interactive Pages application.
 
 ## V7 acceptance snapshot
 
@@ -77,3 +77,7 @@ The existing **Cmd/Ctrl+K command palette** now accepts full questions in Chines
 This is a **curated, offline search index**, not an LLM, an internet search, a skills rating or a claim verifier. There is no remote call, user profiling, analytics collection, hidden private code or fabricated citation. The source list is not guaranteed current; facts must be checked via the linked original records. Unknown queries display a clear no-match result instead of hallucinating an answer.
 
 The implementation remains within the static 270 KB **raw** source budget and adds nine Node search-invariant tests and five Python source-contract tests. Real Chromium acceptance exercises natural-language examples, selected evidence, no-match behavior, 390px touch layout and the pre-existing portfolio workflows. The accessibility audit is automated and scoped, not a full WCAG certification.
+
+## Editorial standard v1
+
+Seven selected projects share the same responsive, bilingual card grammar: identity, lifecycle, conceptual flow, evidence, limitations and case/source links. Historical V7–V10 counts describe those original versions. Current acceptance criteria: [Portfolio standard](../docs/PORTFOLIO_STANDARD.md).
