@@ -8,8 +8,8 @@ BLUE=(ROOT/"experience"/"blueprints.js").read_text(encoding="utf8")
 CASE=(ROOT/"experience"/"casebook.js").read_text(encoding="utf8")
 
 class SystemBlueprintTests(unittest.TestCase):
-    def test_six_source_backed_interactive_stories(self):
-        for name in ("cardcraft","zhixu","wifiscope","migrationwitness","cost","reproshift"):
+    def test_eight_source_backed_interactive_stories(self):
+        for name in ("cardcraft","zhixu","wifiscope","migrationwitness","cost","reproshift","videosave","langbot"):
             self.assertIn(name+":{",BLUE.replace(" ",""))
         for token in ('en:{','zh:{','question:', 'detail:', 'evidenceTitle:'):
             self.assertIn(token, BLUE)

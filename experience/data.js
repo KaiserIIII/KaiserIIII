@@ -77,11 +77,13 @@ window.KAISER_DATA = Object.freeze({
       en:{tag:"AI / SCIENTIFIC WORKFLOW",short:"A research workflow built around evidence trails, review gates and inspectable decisions.",story:"Orchestrates research processes, protocol checkpoints and evidence accounting with explicit boundaries about scientific validation.",focus:"Automation design, provenance and reviewable research workflows.",proof:"Open workflow source, tests and documented readiness limits.",note:"A research assistant workflow; not a shortcut to an accepted paper."},
       zh:{tag:"AI / 科研流程",short:"围绕证据链、审查关卡和可检查决策设计的科研工作流。",story:"组织科研流程、实验协议与证据账本，并明确区分软件通过测试和科学结论经过验证。",focus:"自动化设计、来源溯源及可审核科研流程。",proof:"公开工作流代码、测试和适用范围说明。",note:"这是科研辅助流程，不代表自动获得论文录用。"},
       links:[{title:"Source",url:"https://github.com/KaiserIIII/cs-nature-paper-skill"}]
-    }
+    },
+    {"id":"videosave","name":"VideoSave","field":"11","group":"product","domains":["systems","data","verification"],"tech":["JavaScript","HTTP Range","OPFS","SHA-256","MCP"],"en":{"tag":"MEDIA / PRODUCT","short":"Local-first media downloader with interruption recovery and verified chunks.","story":"v1.3.3 adds concurrent Range requests, strict resource validators, persisted checkpoints and adaptive reconnect.","focus":"Resumable transfers, resource integrity, failure handling and cross-platform packaging.","proof":"v1.3.3 released 29 Nov 2026; 11 release assets and documented 4.27 GiB fault-injected file tests.","note":"Controlled files do not establish universal website compatibility; Android is beta and access restrictions apply."},"zh":{"tag":"媒体 / 产品","short":"本地优先媒体下载工具，支持中断恢复和分片校验。","story":"v1.3.3 加入有界并发 Range 请求、严格资源验证器、持久化检查点与自适应重连。","focus":"断点续传、资源完整性、故障恢复及跨平台打包。","proof":"2026-11-29 发布 v1.3.3；11 个发布资产及 4.27 GiB 故障注入文件测试记录。","note":"受控文件测试不代表所有网站均兼容；Android 为 Beta，并遵守访问限制。"},"links":[{"title":"Release v1.3.3","url":"https://github.com/KaiserIIII/videosave/releases/tag/v1.3.3"},{"title":"Integrity evidence","url":"https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json"},{"title":"Product website","url":"https://kaiseriiii.github.io/videosave/"},{"title":"Source","url":"https://github.com/KaiserIIII/videosave"}]},
+    {"id":"langbot","name":"LangBot Pipeline","field":"12","group":"systems","domains":["systems","data","verification"],"tech":["Python","SHA-256","SQLite","LangBot"],"en":{"tag":"AI / ATTACHMENT SYSTEM","short":"Version-aware chat attachment ingestion with immutable receipts and durable facts.","story":"Archives bytes, parses bounded formats, binds text to a digest and selects the latest receipt before exposing context.","focus":"File provenance, stale-version prevention, parser fallback and memory boundaries.","proof":"Public Python library and installable LangBot Parser plugin with documented data flow.","note":"Image semantics require a configured vision callback; legacy Office formats need local conversion support."},"zh":{"tag":"AI / 附件系统","short":"面向聊天附件的版本感知导入，保留不可变收据和持久事实。","story":"归档原始字节、有界解析、将文本绑定摘要，并在提供上下文前选择最新收据。","focus":"文件溯源、旧版本隔离、解析回退和记忆边界。","proof":"公开 Python 库、可安装 LangBot Parser 插件及数据流说明。","note":"图片理解依赖已配置的视觉回调；旧版 Office 文件需要本地转换支持。"},"links":[{"title":"Source & data flow","url":"https://github.com/KaiserIIII/langbot-unified-attachment-pipeline"},{"title":"Plugin documentation","url":"https://github.com/KaiserIIII/langbot-unified-attachment-pipeline/tree/main/langbot_plugin"}]}
   ],
   text: {
     en: {
-      skip:"Skip to content",navWork:"Work",navMap:"Connections",navAbout:"About",navReach:"Get in touch",search:"Search",menu:"Menu",
+      releaseTest:"fault-injected test files",releaseReceipt:"version-bound receipts",skip:"Skip to content",navWork:"Work",navMap:"Connections",navAbout:"About",navReach:"Get in touch",search:"Search",menu:"Menu",
       eyebrow:"A PERSONAL ENGINEERING NOTEBOOK   /   EST. IN CURIOSITY",
       heroA:"I like making things.",heroB:"And understanding them.",heroLead:"I'm Yue Yu (于越), an Engineering Management undergraduate at Northeast Forestry University, minoring in Computer Science & Technology.",
       heroSecond:"Software, games, engineering tools and the occasional research rabbit hole.",discover:"Explore the work",viewGithub:"Find me on GitHub",
@@ -107,7 +109,7 @@ window.KAISER_DATA = Object.freeze({
       mapProject:"Project",mapDomain:"Domain",mapStatus:"Interactive SVG with animated connections",resetDone:"Layout restored"
     },
     zh: {
-      skip:"跳转到正文",navWork:"作品",navMap:"关系图",navAbout:"关于",navReach:"联系我",search:"搜索",menu:"菜单",
+      releaseTest:"故障注入测试文件",releaseReceipt:"版本绑定收据",skip:"跳转到正文",navWork:"作品",navMap:"关系图",navAbout:"关于",navReach:"联系我",search:"搜索",menu:"菜单",
       eyebrow:"个人技术手记   /   从好奇心出发",
       heroA:"喜欢做点东西。",heroB:"也想弄清它们。",heroLead:"我是于越，东北林业大学工程管理本科生，辅修计算机科学与技术。",
       heroSecond:"做软件、游戏、工程工具，也会时不时钻进一个研究问题里。",

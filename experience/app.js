@@ -161,7 +161,7 @@
   const nodeLayer = $("#graph-nodes");
   const particleLayer = $("#graph-particles");
   const domainPositions = new Map(data.domains.map((domain, index) => [domain.id, { x: 155, y: 113 + index*146 }]));
-  const initialPositions = new Map(data.projects.map((project, index) => [project.id, { x: 737, y: 68 + index*59 }]));
+  const initialPositions = new Map(data.projects.map((project, index) => [project.id, { x: 737, y: 42 + index*(586/Math.max(1,data.projects.length-1)) }]));
   const positions = new Map(Array.from(initialPositions.entries()).map(([id,p]) => [id, {...p}]));
   const edges = [];
   const graphGroups = new Map();

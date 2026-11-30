@@ -12,11 +12,11 @@ I build software for real engineering problems, then test what breaks.
 
 ### At a glance / 成果速览
 
-| [**153**](https://github.com/KaiserIIII/zhixu/blob/main/docs/verification.md) | [**1,500**](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/data-sources.md) | [**12**](https://github.com/KaiserIIII/migrationwitness/blob/main/PG_OSC_197_RESULTS.md) | [**Steam ↗**](https://store.steampowered.com/app/4338300/) |
-| :--- | :--- | :--- | :--- |
-| Zhixu backend + frontend tests<br>知识库验证 | ONS construction index observations<br>官方建筑价格指数 | PostgreSQL migration & control runs<br>迁移与对照实验 | Playable demo<br>可试玩产品 |
+| [**4.27 GiB**](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json) | [**153**](https://github.com/KaiserIIII/zhixu/blob/main/docs/verification.md) | [**1,500**](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/data-sources.md) | [**12**](https://github.com/KaiserIIII/migrationwitness/blob/main/PG_OSC_197_RESULTS.md) | [**Steam ↗**](https://store.steampowered.com/app/4338300/) |
+| :--- | :--- | :--- | :--- | :--- |
+| VideoSave fault-injected test files<br>下载故障注入测试 | Zhixu backend + frontend tests<br>知识库验证 | ONS construction index observations<br>官方建筑价格指数 | PostgreSQL migration & control runs<br>迁移与对照实验 | Playable demo<br>可试玩产品 |
 
-[![Portfolio workflow](https://github.com/KaiserIIII/KaiserIIII/actions/workflows/experience.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/KaiserIIII/actions/workflows/experience.yml) [![Cost analyzer workflow](https://github.com/KaiserIIII/construction-cost-analyzer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/construction-cost-analyzer/actions/workflows/test.yml) [![Zhixu workflow](https://github.com/KaiserIIII/zhixu/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/zhixu/actions/workflows/ci.yml) [![WiFiScope workflow](https://github.com/KaiserIIII/WiFiScope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/WiFiScope/actions/workflows/ci.yml) [![MigrationWitness workflow](https://github.com/KaiserIIII/migrationwitness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/migrationwitness/actions/workflows/ci.yml)
+[![VideoSave verification](https://github.com/KaiserIIII/videosave/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/videosave/actions/workflows/verify.yml) [![Portfolio workflow](https://github.com/KaiserIIII/KaiserIIII/actions/workflows/experience.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/KaiserIIII/actions/workflows/experience.yml) [![Cost analyzer workflow](https://github.com/KaiserIIII/construction-cost-analyzer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/construction-cost-analyzer/actions/workflows/test.yml) [![Zhixu workflow](https://github.com/KaiserIIII/zhixu/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/zhixu/actions/workflows/ci.yml) [![WiFiScope workflow](https://github.com/KaiserIIII/WiFiScope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/WiFiScope/actions/workflows/ci.yml) [![MigrationWitness workflow](https://github.com/KaiserIIII/migrationwitness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/migrationwitness/actions/workflows/ci.yml)
 
 <sub>Workflow badges report hosted checks, not production readiness. Figures link to their documented scope; index observations are not completed projects.</sub>
 
@@ -32,8 +32,15 @@ I build software for real engineering problems, then test what breaks.
 
 **[VideoSave / 视频快存](https://github.com/KaiserIIII/videosave)** · [Product site / 产品官网](https://kaiseriiii.github.io/videosave/)
 
-An MIT-licensed browser and desktop media downloader I built, with local HLS and DASH resume, completed-file verification, and a local MCP server.
-我开发的 MIT 开源媒体下载工具，支持本机 HLS 和 DASH 续传、成片校验及 MCP 调用。
+**Released v1.3.3 · 29 Nov 2026** — MIT-licensed local-first media downloader with resumable HTTP Range transfers, SHA-256 checkpoints, adaptive reconnect and a local MCP server. The release provides 11 assets; its controlled fault-injection report covers 4.27 GiB of files.
+
+**2026-11-29 发布 v1.3.3**：本地优先媒体下载工具，支持断点续传、分片校验、自适应重连与 MCP。11 项发布资产，公开测试记录覆盖 4.27 GiB 故障注入文件。Android 为 Beta；受控测试不代表全站兼容。
+
+[Release / 版本下载](https://github.com/KaiserIIII/videosave/releases/tag/v1.3.3) · [Integrity report / 完整性记录](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json) · [Interactive architecture / 系统拆解](https://kaiseriiii.github.io/KaiserIIII/?case=videosave)
+
+**[LangBot Unified Attachment Pipeline](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline)** — Python library and installable parser plugin for immutable file receipts, digest-bound parsing and newest-version memory. / 面向 AI 聊天附件的版本感知解析、文件溯源与记忆隔离。
+
+[Plugin / 插件说明](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline/tree/main/langbot_plugin) · [Interactive architecture / 系统拆解](https://kaiseriiii.github.io/KaiserIIII/?case=langbot)
 
 <table>
   <tr>
@@ -108,6 +115,8 @@ There's also an [interactive portfolio ↗](https://kaiseriiii.github.io/KaiserI
 
 <details>
 <summary><b>More projects / 更多项目</b></summary>
+
+**Earlier prototypes / 早期原型:** [General Simulator](https://github.com/KaiserIIII/jiangjun) · [Campus UAV Inspection Manager](https://github.com/KaiserIIII/-UAV-inspection-task-management-system-in-college-parks) · [Claude ↔ Codex Bridge](https://github.com/KaiserIIII/claude-codex-bridge). Aseprite Builder is a fork and is not presented as an original product.
 
 **Software & tools:** [QLDeviceCheck](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux) · [ImportProof](https://github.com/KaiserIIII/importproof) · [DeskTrace](https://github.com/KaiserIIII/desktrace) · [CancelProof](https://github.com/KaiserIIII/cancelproof) · [LangBot Attachment Pipeline](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline)
 

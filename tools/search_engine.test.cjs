@@ -8,8 +8,8 @@ const src=fs.readFileSync(require("node:path").resolve(__dirname,"../experience/
 const ctx={window:{}};vm.runInNewContext(src,ctx);
 const projects=ctx.window.KAISER_DATA.projects;
 const query=(text,language="en")=>engine.inspect(text,projects,language,6);
-test("search is grounded in exactly ten public project records",()=>{
-  assert.equal(projects.length,10);
+test("search is grounded in twelve curated public project records",()=>{
+  assert.equal(projects.length,12);
   assert.ok(query("").results.length>0);
   assert.ok(query("").results.every(x=>projects.includes(x.project)));
 });
@@ -66,4 +66,11 @@ test("the engine does not mutate original source records",()=>{
   query("Steam game");
   query("测试 实验","zh");
   assert.equal(projects[0].en.proof,original);
+});
+
+test("new evidence is discoverable in both languages",()=>{
+  assert.equal(query("断点续传","zh").results[0].project.id,"videosave");
+  assert.equal(query("OPFS").results[0].project.id,"videosave");
+  assert.equal(query("附件","zh").results[0].project.id,"langbot");
+  assert.equal(query("LangBot").results[0].project.id,"langbot");
 });
