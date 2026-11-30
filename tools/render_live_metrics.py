@@ -193,7 +193,7 @@ def draw_hero():
 
 
 def draw_capability_map():
-    p = [svg_open(1200, 652, "Diagram connecting technical capabilities to representative repositories.")]
+    p = [svg_open(1200, 800, "Diagram connecting technical capabilities to representative repositories.")]
     p += [label(50, 65, "A capability map, backed by code.", 38, INK, 500, serif=True),
           label(51, 94, "Connections describe relevant implementation evidence—not ability scores.", 16, MUTED),
           label(52, 139, "CAPABILITY", 13, ACCENT, 700),
@@ -211,11 +211,13 @@ def draw_capability_map():
         ("MigrationWitness", "PostgreSQL / contract tests"),
         ("Cost Analyzer", "BOQ / Decimal calculations"),
         ("ReproShift", "reproducible experiments"),
+        ("VideoSave", "HTTP Range / OPFS / integrity"),
+        ("LangBot Pipeline", "attachments / digest / memory"),
     ]
     left_y = [197 + i * 104 for i in range(4)]
-    right_y = [175 + i * 72 for i in range(6)]
+    right_y = [175 + i * 72 for i in range(len(right))]
     # Source -> proof edges (capability index, public project index).
-    edges = [(0,0),(0,1),(0,4),(1,1),(1,2),(1,3),(1,4),(2,0),(2,2),(2,3),(3,3),(3,5)]
+    edges = [(0,0),(0,1),(0,4),(1,1),(1,2),(1,3),(1,4),(2,0),(2,2),(2,3),(3,3),(3,5),(0,6),(1,6),(2,6),(0,7),(1,7),(2,7)]
     for a, b in edges:
         y1, y2 = left_y[a], right_y[b]
         color = PALETTE[a]
@@ -234,8 +236,8 @@ def draw_capability_map():
               f'<circle cx="797" cy="{cy}" r="4" fill="{ACCENT}"/>',
               label(822, y+25, name, 19, INK, 650),
               label(822, y+48, detail, 13, MUTED)]
-    p += [line(51, 619, 1152, 619),
-          label(51, 640, "LINKED PROJECTS ARE EXAMPLES, NOT A BENCHMARK OF PERSONAL SKILL.", 12, MUTED)]
+    p += [line(51, 763, 1152, 763),
+          label(51, 784, "LINKED PROJECTS ARE EXAMPLES, NOT A BENCHMARK OF PERSONAL SKILL.", 12, MUTED)]
     return valid_svg(p)
 
 
@@ -266,7 +268,7 @@ def draw_engineering_loop():
 
 
 def draw_evidence_board():
-    p = [svg_open(1200, 565, "Matrix of documented engineering evidence by project.")]
+    p = [svg_open(1200, 681, "Matrix of documented engineering evidence by project.")]
     p += [label(52, 66, "Proof, not badges.", 38, INK, 500, serif=True),
           label(53, 94, "Public artifacts and documented checks; an empty cell is not a failed product.", 16, MUTED)]
     headings = [(65,"PROJECT"),(346,"INSPECTABLE OUTPUT"),(866,"HOSTED CI"),(1002,"REAL CHECK")]
@@ -279,6 +281,8 @@ def draw_evidence_board():
         ("MigrationWitness", "pg-osc reproduction, PG16/17", True, True),
         ("Construction Cost", "BOQ engine + method notes", True, False),
         ("ReproShift", "Reproducible research artifact", False, False),
+        ("VideoSave", "v1.3.3 / 4.27 GiB controlled tests", True, True),
+        ("LangBot Pipeline", "Library + installable parser plugin", False, False),
     ]
     for i, (name, artifact, ci, real) in enumerate(data):
         y = 158 + i * 58
@@ -289,7 +293,7 @@ def draw_evidence_board():
             p.append(f'<circle cx="{x}" cy="{y+25}" r="12" fill="{PALETTE[1] if present else FAINT}"/>')
             p.append(label(x, y+30, "✓" if present else "–", 14,
                            CARD if present else MUTED, 700, "middle"))
-    p += [label(53, 538, "Real check: scoped UI, desktop, database or other documented execution. Read project limitations.", 14, MUTED)]
+    p += [label(53, 654, "Real check: scoped UI, desktop, database or other documented execution. Read project limitations.", 14, MUTED)]
     return valid_svg(p)
 
 

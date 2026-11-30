@@ -1,4 +1,6 @@
 import unittest
+from pathlib import Path
+from tools.render_live_metrics import PAPER, CARD, INK, MUTED, FAINT, ACCENT, SAGE, BLUE, PLUM
 import xml.etree.ElementTree as ET
 from tools.render_live_metrics import (
     draw_hero, draw_capability_map, draw_engineering_loop,
@@ -38,6 +40,26 @@ class EditorialVisualTests(unittest.TestCase):
         ET.fromstring(svg)
         self.assertIn("&lt;img", svg)
         self.assertNotIn("<img ", svg)
+
+    def test_shared_primary_palette(self):
+        css=(Path(__file__).resolve().parents[1]/"experience/styles.css").read_text(encoding="utf8")
+        for token,value in {"paper":PAPER,"card":CARD,"ink":INK,"muted":MUTED,"line":FAINT,"terra":ACCENT,"sage":SAGE,"blue":BLUE,"violet":PLUM}.items():
+            self.assertIn("--"+token+":"+value, css)
+    def test_selected_cards_have_consistent_contract(self):
+        root=Path(__file__).resolve().parents[1]
+        html=(root/"experience/index.html").read_text(encoding="utf8")
+        readme=(root/"README.md").read_text(encoding="utf8")
+        for id in ("videosave","cardcraft","zhixu","cost","wifiscope","langbot","migrationwitness"):
+            self.assertEqual(html.count('data-project-card="'+id+'"'),1)
+            self.assertIn('data-feature-proof="'+id+'"',html)
+            self.assertIn('data-feature-note="'+id+'"',html)
+            self.assertIn('?case='+id,readme)
+        self.assertEqual(html.count('data-project-card='),7)
+        self.assertIn("assets/profile-hero.svg",readme)
+        self.assertNotIn("portrait-motion.gif",readme)
+        for name in ("VideoSave","LangBot Pipeline"):
+            self.assertIn(name,draw_capability_map())
+            self.assertIn(name,draw_evidence_board())
 
     def test_profile_is_source_generated(self):
         for image in (draw_hero(), draw_capability_map(), draw_engineering_loop()):

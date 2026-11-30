@@ -7,6 +7,8 @@ on:
       - 'tools/check_experience.py'
       - 'tools/browser_smoke.cjs'
       - 'tests/test_experience.py'
+      - 'tests/test_visual_system.py'
+      - 'docs/PORTFOLIO_STANDARD.md'
       - 'tests/test_audience.py'
       - 'tests/test_search.py'
       - 'tools/search_engine.test.cjs'
