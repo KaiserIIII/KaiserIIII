@@ -2,10 +2,10 @@
 window.KAISER_DATA = Object.freeze({
   owner: { name: "Yue Yu", zhName: "于越", github: "https://github.com/KaiserIIII", email: "hello@kaiseriii.me" },
   domains: [
-    { id:"systems", color:"#b77559", label:{en:"Systems",zh:"系统设计"} },
-    { id:"data", color:"#738b81", label:{en:"Data & protocols",zh:"数据与协议"} },
-    { id:"verification", color:"#708aa2", label:{en:"Verification",zh:"验证与可靠性"} },
-    { id:"research", color:"#9886a1", label:{en:"Research",zh:"实验与研究"} }
+    { id:"systems", color:"#C67858", label:{en:"Systems",zh:"系统设计"} },
+    { id:"data", color:"#667D70", label:{en:"Data & protocols",zh:"数据与协议"} },
+    { id:"verification", color:"#697F98", label:{en:"Verification",zh:"验证与可靠性"} },
+    { id:"research", color:"#8A748A", label:{en:"Research",zh:"实验与研究"} }
   ],
   projects: [
     {
@@ -39,8 +39,8 @@ window.KAISER_DATA = Object.freeze({
     {
       id:"cost", name:"Construction Cost Analyzer", field:"05", group:"systems", domains:["systems","data"],
       tech:["Python","Decimal","BOQ","Cost modelling"],
-      en:{tag:"CONSTRUCTION / COMPUTING",short:"A bridge between engineering management and reproducible, auditable calculations.",story:"Quantity takeoff, unit-rate estimating, bills of quantities and development appraisal within a consistent calculation model.",focus:"Domain modelling, numerical precision and traceable assumptions.",proof:"Open calculation engine, methodology notes and browser/CLI outputs.",note:"Educational and analytical workflows; not a claim of universal regulatory compliance."},
-      zh:{tag:"工程 / 计算",short:"把工程管理知识转化为可复核、可追溯的造价计算系统。",story:"将工程量计算、单价分析、工程量清单和开发评价整合到一致的计算模型。",focus:"领域建模、数值精度及计算假设。",proof:"公开的计算引擎、方法说明及浏览器 / CLI 输出。",note:"面向学习与分析，不代表全面符合所有地区造价规范。"},
+      en:{tag:"CONSTRUCTION / COMPUTING",short:"A bridge between engineering management and reproducible, auditable calculations.",story:"Quantity takeoff, unit-rate estimating, bills of quantities and development appraisal within a consistent calculation model.",focus:"Domain modelling, numerical precision and traceable assumptions.",proof:"1,500 official ONS index observations (13 Aug 2026 release), open calculation engine and methodology notes.",note:"Educational and analytical workflows; not a claim of universal regulatory compliance."},
+      zh:{tag:"工程 / 计算",short:"把工程管理知识转化为可复核、可追溯的造价计算系统。",story:"将工程量计算、单价分析、工程量清单和开发评价整合到一致的计算模型。",focus:"领域建模、数值精度及计算假设。",proof:"1,500 条官方 ONS 指数观测值（2026-08-13 发布），公开计算引擎与方法说明。",note:"面向学习与分析，不代表全面符合所有地区造价规范。"},
       links:[{title:"Source",url:"https://github.com/KaiserIIII/construction-cost-analyzer"},{title:"Methods",url:"https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/course-methods.md"}]
     },
     {
