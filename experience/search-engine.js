@@ -9,6 +9,8 @@
 })(typeof window!=="undefined"?window:null,function(){
   "use strict";
   const concepts=Object.freeze([
+    {id:"transfer",labels:{en:"Resumable media transfer",zh:"媒体传输与续传"},signals:["HTTP Range","OPFS","media downloader","resumable transfer","下载器","断点续传","分片校验"],projects:["videosave"]},
+    {id:"attachment",labels:{en:"Attachment provenance",zh:"附件与版本溯源"},signals:["attachment","file receipt","LangBot","附件","文件收据","版本感知"],projects:["langbot"]},
     {id:"shipping",labels:{en:"Published & usable work",zh:"发布与可用成果"},
       signals:["published","released","release","shipped","shipping","playable","demo","steam","game","product","发布","发售","上线","可玩","交付","成品","游戏","产品","应用"],
       projects:["cardcraft","wifiscope","qldevice","zhixu"]},

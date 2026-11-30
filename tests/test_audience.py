@@ -9,7 +9,7 @@ class PortfolioContentTests(unittest.TestCase):
         self.assertIn("en: {",DATA);self.assertIn("zh: {",DATA)
         self.assertIn("东北林业大学",DATA)
         self.assertIn("Northeast Forestry University",DATA)
-        self.assertEqual(DATA.count('field:"'),10)
+        self.assertEqual(DATA.count('field:"')+DATA.count('"field":"'),12)
         self.assertIn("data-i18n",HTML)
     def test_source_backed_claims(self):
         for claim in ("store.steampowered.com/app/4338300","zhixu/blob/main/docs/verification.md","migrationwitness/blob/main/CROSS_VERSION_RESULTS.md","WiFiScope/releases/latest"):

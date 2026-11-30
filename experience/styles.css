@@ -838,3 +838,6 @@ body:not(.js) .journey-launch{display:none}
 
 /* V10 touch QA: footer columns wrap instead of squeezing clipped text. */
 @media(max-width:660px){.command-foot{flex-wrap:wrap;align-items:flex-start;gap:5px 14px}.command-foot>span:last-child{white-space:normal;overflow-wrap:anywhere}}
+
+/* Evidence-first release shelf */
+.release-shelf{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}.release-note{min-width:0;border:1px solid #d8cec0;border-radius:16px;padding:24px;background:#f4eee4;display:flex;flex-direction:column;gap:12px}.release-note:nth-child(2){background:#e8ede5}.release-note-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:700 10px var(--mono);letter-spacing:.6px;color:#5f5046}.release-note h3{font-size:clamp(25px,3vw,36px);line-height:1.15;margin:0}.release-stat{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;color:#433a32}.release-stat strong{font-size:clamp(24px,4vw,44px);letter-spacing:-1px}.release-stat small{font-size:.48em}.release-stat>span{font-size:13px;color:#51483e}.release-note p{margin:0;color:#51483e;line-height:1.6}.release-note .feature-bottom{margin-top:auto;padding-top:12px}@media(max-width:660px){.release-shelf{grid-template-columns:1fr;gap:14px}.release-note{padding:20px}}

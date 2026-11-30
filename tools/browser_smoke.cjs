@@ -14,7 +14,7 @@ async function check(){
     const response=await page.goto(ROOT,{waitUntil:'networkidle',timeout:20000});
     assert.equal(response.status(),200);
     await page.locator('.archive-row').first().waitFor();
-    assert.equal(await page.locator('.archive-row').count(),10);
+    assert.equal(await page.locator('.archive-row').count(),12);
     assert.match(await page.locator('h1').innerText(),/I like making things/);
     assert.match(await page.locator('#inspector-title').innerText(),/Zhixu/);
     assert.equal(await page.locator('body').evaluate(x=>x.scrollWidth<=innerWidth+2),true,'Desktop horizontal overflow');
@@ -27,7 +27,7 @@ async function check(){
     await page.locator('[data-archive-filter="all"]').click();
     await page.locator('#archive-query').fill('PostgreSQL');
     assert.ok((await page.locator('.archive-row').count())>=1);
-    assert.ok((await page.locator('.archive-row').count())<10);
+    assert.ok((await page.locator('.archive-row').count())<12);
     await page.locator('#archive-query').fill('');
     const selected=page.locator('.graph-project[aria-label="Inspect MigrationWitness"]');
     await selected.scrollIntoViewIfNeeded();
@@ -49,6 +49,12 @@ async function check(){
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('#command-dialog').evaluate(x=>x.open),false);
     assert.match(await page.locator('#inspector-title').innerText(),/WiFiScope/);
+    for (const [id,name] of [['videosave','VideoSave'],['langbot','LangBot']]) {
+      await page.locator('[data-open-case="'+id+'"]').click();
+      assert.match(await page.locator('#casebook-title').innerText(),new RegExp(name));
+      assert.equal(await page.locator('.casebook-stage-pill').count(),5);
+      await page.locator('#casebook-close').click();
+    }
     // V6: every featured project leads to an actual inspectable casebook.
     await page.locator('#casebook-from-inspector').click();
     assert.equal(await page.locator('#casebook-dialog').evaluate(x=>x.open),true);
@@ -269,13 +275,13 @@ async function check(){
     assert.equal(await mobile.locator('body').evaluate(x=>x.scrollWidth<=innerWidth+2),true,'Mobile horizontal overflow');
     // V7: mobile graph becomes accessible touch cards instead of a wide scrolling canvas.
     assert.equal(await mobile.locator('#graph-frame').evaluate(x=>getComputedStyle(x).display),'none');
-    assert.equal(await mobile.locator('.mobile-project-entry').count(),10);
+    assert.equal(await mobile.locator('.mobile-project-entry').count(),12);
     await mobile.locator('#mobile-project-index .mobile-project-entry').filter({hasText:'WiFiScope'}).click();
     assert.match(await mobile.locator('#inspector-title').innerText(),/WiFiScope/);
     await mobile.locator('#map-filters [data-map-filter="research"]').click();
     assert.equal(await mobile.locator('.mobile-project-entry:visible').count(),4);
     await mobile.locator('#map-filters [data-map-filter="all"]').click();
-    assert.equal(await mobile.locator('.mobile-project-entry:visible').count(),10);
+    assert.equal(await mobile.locator('.mobile-project-entry:visible').count(),12);
     await mobile.locator('[data-lang="zh"]').click();
     assert.match(await mobile.locator('h1').innerText(),/喜欢做点东西/);
     await mobile.locator('#archive-query').fill('CardCraft');
@@ -335,7 +341,7 @@ async function check(){
     const duration=await reduced.locator('.hero-rings').evaluate(x=>parseFloat(getComputedStyle(x).animationDuration));
     assert.ok(duration<0.001,'Reduced-motion CSS should disable orbital rotation');
     await reduced.locator('[data-lang="zh"]').click();
-    assert.equal(await reduced.locator('.archive-row').count(),10);
+    assert.equal(await reduced.locator('.archive-row').count(),12);
     await reduced.screenshot({path:path.join(SHOTS,'reduced-motion.png'),animations:'disabled'});
     assert.deepEqual(failures,[]);
     console.log('Chromium smoke passed: desktop, mobile, reduced motion, localization, graph dragging and palette.');
