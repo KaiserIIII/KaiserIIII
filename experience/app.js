@@ -74,6 +74,10 @@
       const project = projectById(node.dataset.featureDesc);
       if (project) node.textContent = projectText(project).short;
     });
+    [["featureProof","proof"],["featureNote","note"]].forEach(([attribute,key])=>{
+      const selector=key==="proof"?"[data-feature-proof]":"[data-feature-note]";
+      $(selector).forEach(node=>{const project=projectById(node.dataset[attribute]);if(project)node.textContent=projectText(project)[key];});
+    });
     const meta = $('meta[name="description"]');
     if (meta) meta.setAttribute("content", translate("metaDescription"));
     document.title = locale === "zh" ? "于越 / Yue Yu — 从好奇心出发" : "Yue Yu / 于越 — Made with curiosity";

@@ -138,48 +138,55 @@
           <div class="heading-row"><h2 id="work-title" class="serif-title" data-i18n="workTitle">A few things I've built.</h2><a class="text-link" href="#archive"><span data-i18n="allProjects">All projects</span> ↗</a></div>
           <p class="section-subtitle" data-i18n="workSubtitle">Different kinds of problems. The same habit of making them tangible.</p>
         </div>
-        <div class="release-shelf reveal">
-          <article class="release-note"><div class="release-note-top"><span>11 / TRANSFER SYSTEMS</span><span>v1.3.3 · 2026-11-29</span></div><h3>VideoSave</h3><div class="release-stat"><strong>4.27 <small>GiB</small></strong><span data-i18n="releaseTest">fault-injected test files</span></div><p data-feature-desc="videosave">Local-first media downloader with interruption recovery and verified chunks.</p><div class="feature-bottom"><button type="button" class="feature-detail" data-open-case="videosave"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a class="feature-external" href="https://github.com/KaiserIIII/videosave/releases/tag/v1.3.3" target="_blank" rel="noopener noreferrer">Release ↗</a></div></article>
-          <article class="release-note"><div class="release-note-top"><span>12 / AI INFRASTRUCTURE</span><span>PYTHON · SQLITE</span></div><h3>LangBot Pipeline</h3><div class="release-stat"><strong>SHA-256</strong><span data-i18n="releaseReceipt">version-bound receipts</span></div><p data-feature-desc="langbot">Version-aware chat attachment ingestion with immutable receipts and durable facts.</p><div class="feature-bottom"><button type="button" class="feature-detail" data-open-case="langbot"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a class="feature-external" href="https://github.com/KaiserIIII/langbot-unified-attachment-pipeline" target="_blank" rel="noopener noreferrer">Source ↗</a></div></article>
-        </div>
-        <div class="featured-grid">
-          <article class="feature feature-large reveal" data-feature="cardcraft">
-            <div class="feature-visual feature-visual-cards" aria-hidden="true">
-              <span class="feature-visual-index">01 / FIELD NOTES</span>
-              <div class="playing-card playing-card-a"><span>♠</span><strong>01</strong><small>BUILD</small></div>
-              <div class="playing-card playing-card-b"><span>✳</span><strong>02</strong><small>PLAY</small></div>
-              <div class="playing-card playing-card-c"><span>◇</span><strong>03</strong><small>SHIP</small></div>
-              <span class="feature-visual-bottom">GAME SYSTEMS — REIMAGINED</span>
-            </div>
-            <div class="feature-body"><div class="feature-meta"><span>01 / GODOT · STEAM</span><span>◯ 01</span></div>
-              <h3>CardCraft <span>Engineering</span></h3>
-              <p data-feature-desc="cardcraft">A card game where networking, persistence and Workshop content are part of the engineering.</p>
-              <div class="feature-bottom"><button type="button" class="feature-detail" data-open-case="cardcraft"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a href="https://store.steampowered.com/app/4338300/" target="_blank" rel="noopener noreferrer" class="feature-external">Steam ↗</a></div>
-            </div>
+        <div class="project-catalog">
+          <article class="project-card reveal project-card-lead" data-project-card="videosave" data-kind="release">
+            <div class="project-card-meta"><span>11 / JavaScript · HTTP Range · MCP</span><span data-i18n="cardStatus11">Released v1.3.3</span></div>
+            <h3>VideoSave</h3><p data-feature-desc="videosave">Local-first media downloader with interruption recovery and verified chunks.</p>
+            <div class="project-flow"><span class="project-label" data-i18n="cardDiagram">Conceptual flow</span><div class="project-flow-nodes"><span data-i18n="flow110">HTTP Range</span><i aria-hidden="true">→</i><span data-i18n="flow111">OPFS</span><i aria-hidden="true">→</i><span data-i18n="flow112">SHA-256</span></div></div>
+            <dl class="project-receipts"><div><dt data-i18n="cardProof">Evidence</dt><dd data-feature-proof="videosave">11 release assets; 4.27 GiB in four controlled fault-injection tests.</dd></div><div><dt data-i18n="cardScope">Scope</dt><dd data-feature-note="videosave">Android beta; not universal website compatibility.</dd></div></dl>
+            <div class="project-actions"><button type="button" class="feature-detail" data-open-case="videosave"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a href="https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json" target="_blank" rel="noopener noreferrer"><span data-i18n="cardEvidence">Inspect evidence</span> ↗</a><a href="https://github.com/KaiserIIII/videosave" target="_blank" rel="noopener noreferrer" data-i18n="cardSource">Source</a></div>
           </article>
-          <article class="feature feature-small reveal" data-feature="zhixu">
-            <div class="feature-visual feature-visual-network" aria-hidden="true">
-              <span class="feature-visual-index">02 / DATA SYSTEMS</span>
-              <svg viewBox="0 0 490 310" class="network-art"><path d="M76 155L192 67L320 113L409 51M76 155L204 243L320 113L414 224M192 67L204 243M409 51L414 224" fill="none" stroke="#a69e91" stroke-width="1.4"/><circle cx="76" cy="155" r="16" fill="#ba765b"/><circle cx="192" cy="67" r="9" fill="#768a7d"/><circle cx="204" cy="243" r="13" fill="#708aa2"/><circle cx="320" cy="113" r="30" fill="#d5b6a2"/><circle cx="409" cy="51" r="9" fill="#ba765b"/><circle cx="414" cy="224" r="12" fill="#768a7d"/><circle cx="320" cy="113" r="8" fill="#f9f3eb"/></svg>
-              <span class="feature-visual-bottom">CONTEXT → RETRIEVAL → EVIDENCE</span>
-            </div>
-            <div class="feature-body"><div class="feature-meta"><span>02 / FASTAPI · RAG</span><span>◯ 02</span></div>
-              <h3>Zhixu <span>/ 知序</span></h3>
-              <p data-feature-desc="zhixu">A self-hosted knowledge system with tenant boundaries, evidence-linked retrieval and workflows.</p>
-              <div class="feature-bottom"><button type="button" class="feature-detail" data-open-case="zhixu"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a href="https://github.com/KaiserIIII/zhixu" target="_blank" rel="noopener noreferrer" class="feature-external">Source ↗</a></div>
-            </div>
+          <article class="project-card reveal" data-project-card="cardcraft" data-kind="demo">
+            <div class="project-card-meta"><span>01 / Godot · Steamworks · P2P</span><span data-i18n="cardStatus01">Playable demo</span></div>
+            <h3>CardCraft Engineering</h3><p data-feature-desc="cardcraft">A card game with networking, persistence and Workshop content.</p>
+            <div class="project-flow"><span class="project-label" data-i18n="cardDiagram">Conceptual flow</span><div class="project-flow-nodes"><span data-i18n="flow010">Lobby</span><i aria-hidden="true">→</i><span data-i18n="flow011">Match state</span><i aria-hidden="true">→</i><span data-i18n="flow012">Workshop</span></div></div>
+            <dl class="project-receipts"><div><dt data-i18n="cardProof">Evidence</dt><dd data-feature-proof="cardcraft">Playable Steam demo and public engineering case notes.</dd></div><div><dt data-i18n="cardScope">Scope</dt><dd data-feature-note="cardcraft">Complete game source is private.</dd></div></dl>
+            <div class="project-actions"><button type="button" class="feature-detail" data-open-case="cardcraft"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a href="https://store.steampowered.com/app/4338300/" target="_blank" rel="noopener noreferrer"><span data-i18n="cardEvidence">Inspect evidence</span> ↗</a><a href="https://github.com/KaiserIIII/cardcraft-engineering-portfolio" target="_blank" rel="noopener noreferrer" data-i18n="cardSource">Source</a></div>
           </article>
-          <article class="feature feature-small reveal" data-feature="migrationwitness">
-            <div class="feature-visual feature-visual-sql" aria-hidden="true">
-              <span class="feature-visual-index">03 / RELIABILITY STUDY · SQL ILLUSTRATION</span>
-              <div class="code-art"><div><i>01</i><span>BEGIN;</span></div><div><i>02</i><span>ALTER TABLE <em>events</em> ADD COLUMN flag bool;</span></div><div><i>03</i><span>SELECT <em>has_table_privilege(...)</em>;</span></div><div><i>04</i><span class="code-warn">-- COMPARE AGAINST CONTRACT</span></div><div><i>05</i><span>ROLLBACK;</span></div></div>
-              <span class="feature-visual-bottom">THE STATUS IS NOT THE TRUTH</span>
-            </div>
-            <div class="feature-body"><div class="feature-meta"><span>03 / POSTGRESQL</span><span>◯ 03</span></div>
-              <h3>Migration<span>Witness</span></h3>
-              <p data-feature-desc="migrationwitness">A database migration can report success while silently breaking an application contract.</p>
-              <div class="feature-bottom"><button type="button" class="feature-detail" data-open-case="migrationwitness"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a href="https://github.com/KaiserIIII/migrationwitness" target="_blank" rel="noopener noreferrer" class="feature-external">Source ↗</a></div>
-            </div>
+          <article class="project-card reveal" data-project-card="zhixu" data-kind="system">
+            <div class="project-card-meta"><span>02 / FastAPI · RAG · SQLAlchemy</span><span data-i18n="cardStatus02">Open-source system</span></div>
+            <h3>Zhixu / 知序</h3><p data-feature-desc="zhixu">Self-hosted knowledge system with tenant boundaries and evidence-linked retrieval.</p>
+            <div class="project-flow"><span class="project-label" data-i18n="cardDiagram">Conceptual flow</span><div class="project-flow-nodes"><span data-i18n="flow020">Ingest</span><i aria-hidden="true">→</i><span data-i18n="flow021">Retrieve</span><i aria-hidden="true">→</i><span data-i18n="flow022">Cite</span></div></div>
+            <dl class="project-receipts"><div><dt data-i18n="cardProof">Evidence</dt><dd data-feature-proof="zhixu">120 backend + 33 frontend tests in dated verification.</dd></div><div><dt data-i18n="cardScope">Scope</dt><dd data-feature-note="zhixu">Bounded fixtures; production-scale validation is separate.</dd></div></dl>
+            <div class="project-actions"><button type="button" class="feature-detail" data-open-case="zhixu"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a href="https://github.com/KaiserIIII/zhixu/blob/main/docs/verification.md" target="_blank" rel="noopener noreferrer"><span data-i18n="cardEvidence">Inspect evidence</span> ↗</a><a href="https://github.com/KaiserIIII/zhixu" target="_blank" rel="noopener noreferrer" data-i18n="cardSource">Source</a></div>
+          </article>
+          <article class="project-card reveal" data-project-card="cost" data-kind="system">
+            <div class="project-card-meta"><span>05 / Python · Decimal · BOQ</span><span data-i18n="cardStatus05">Open-source toolkit</span></div>
+            <h3>Construction Cost Analyzer</h3><p data-feature-desc="cost">Auditable takeoff, estimating, BOQ and development appraisal.</p>
+            <div class="project-flow"><span class="project-label" data-i18n="cardDiagram">Conceptual flow</span><div class="project-flow-nodes"><span data-i18n="flow050">Measure</span><i aria-hidden="true">→</i><span data-i18n="flow051">Price</span><i aria-hidden="true">→</i><span data-i18n="flow052">Appraise</span></div></div>
+            <dl class="project-receipts"><div><dt data-i18n="cardProof">Evidence</dt><dd data-feature-proof="cost">1,500 official ONS index observations and documented calculation methods.</dd></div><div><dt data-i18n="cardScope">Scope</dt><dd data-feature-note="cost">Educational and analytical tool, not universal regulatory compliance.</dd></div></dl>
+            <div class="project-actions"><button type="button" class="feature-detail" data-open-case="cost"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a href="https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/data-sources.md" target="_blank" rel="noopener noreferrer"><span data-i18n="cardEvidence">Inspect evidence</span> ↗</a><a href="https://github.com/KaiserIIII/construction-cost-analyzer" target="_blank" rel="noopener noreferrer" data-i18n="cardSource">Source</a></div>
+          </article>
+          <article class="project-card reveal" data-project-card="wifiscope" data-kind="release">
+            <div class="project-card-meta"><span>03 / Python · TCP/TLS · PCAP</span><span data-i18n="cardStatus03">Published desktop build</span></div>
+            <h3>WiFiScope</h3><p data-feature-desc="wifiscope">Local-first network investigation with scoped checks and privacy-aware evidence.</p>
+            <div class="project-flow"><span class="project-label" data-i18n="cardDiagram">Conceptual flow</span><div class="project-flow-nodes"><span data-i18n="flow030">Observe</span><i aria-hidden="true">→</i><span data-i18n="flow031">Inspect</span><i aria-hidden="true">→</i><span data-i18n="flow032">Report</span></div></div>
+            <dl class="project-receipts"><div><dt data-i18n="cardProof">Evidence</dt><dd data-feature-proof="wifiscope">Portable Windows release and cross-platform CI.</dd></div><div><dt data-i18n="cardScope">Scope</dt><dd data-feature-note="wifiscope">No claim of universal physical network coverage.</dd></div></dl>
+            <div class="project-actions"><button type="button" class="feature-detail" data-open-case="wifiscope"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a href="https://github.com/KaiserIIII/WiFiScope/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="cardEvidence">Inspect evidence</span> ↗</a><a href="https://github.com/KaiserIIII/WiFiScope" target="_blank" rel="noopener noreferrer" data-i18n="cardSource">Source</a></div>
+          </article>
+          <article class="project-card reveal" data-project-card="langbot" data-kind="system">
+            <div class="project-card-meta"><span>12 / Python · SQLite · SHA-256</span><span data-i18n="cardStatus12">Installable plugin</span></div>
+            <h3>LangBot Pipeline</h3><p data-feature-desc="langbot">Version-aware chat attachment ingestion with immutable receipts.</p>
+            <div class="project-flow"><span class="project-label" data-i18n="cardDiagram">Conceptual flow</span><div class="project-flow-nodes"><span data-i18n="flow120">Archive</span><i aria-hidden="true">→</i><span data-i18n="flow121">Parse</span><i aria-hidden="true">→</i><span data-i18n="flow122">Remember</span></div></div>
+            <dl class="project-receipts"><div><dt data-i18n="cardProof">Evidence</dt><dd data-feature-proof="langbot">Public library and installable LangBot Parser plugin.</dd></div><div><dt data-i18n="cardScope">Scope</dt><dd data-feature-note="langbot">Vision requires a configured semantic callback.</dd></div></dl>
+            <div class="project-actions"><button type="button" class="feature-detail" data-open-case="langbot"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a href="https://github.com/KaiserIIII/langbot-unified-attachment-pipeline/tree/main/langbot_plugin" target="_blank" rel="noopener noreferrer"><span data-i18n="cardEvidence">Inspect evidence</span> ↗</a><a href="https://github.com/KaiserIIII/langbot-unified-attachment-pipeline" target="_blank" rel="noopener noreferrer" data-i18n="cardSource">Source</a></div>
+          </article>
+          <article class="project-card reveal" data-project-card="migrationwitness" data-kind="research">
+            <div class="project-card-meta"><span>04 / PostgreSQL · SQL · Python</span><span data-i18n="cardStatus04">Reproduced failure</span></div>
+            <h3>MigrationWitness</h3><p data-feature-desc="migrationwitness">A database migration can succeed while breaking an application contract.</p>
+            <div class="project-flow"><span class="project-label" data-i18n="cardDiagram">Conceptual flow</span><div class="project-flow-nodes"><span data-i18n="flow040">Migrate</span><i aria-hidden="true">→</i><span data-i18n="flow041">Check</span><i aria-hidden="true">→</i><span data-i18n="flow042">Compare</span></div></div>
+            <dl class="project-receipts"><div><dt data-i18n="cardProof">Evidence</dt><dd data-feature-proof="migrationwitness">Real pg-osc reproduction and native ALTER control runs.</dd></div><div><dt data-i18n="cardScope">Scope</dt><dd data-feature-note="migrationwitness">Specific regression, not a claim about every migration tool.</dd></div></dl>
+            <div class="project-actions"><button type="button" class="feature-detail" data-open-case="migrationwitness"><span data-i18n="exploreProject">Explore case</span><span aria-hidden="true">↗</span></button><a href="https://github.com/KaiserIIII/migrationwitness/blob/main/PG_OSC_197_RESULTS.md" target="_blank" rel="noopener noreferrer"><span data-i18n="cardEvidence">Inspect evidence</span> ↗</a><a href="https://github.com/KaiserIIII/migrationwitness" target="_blank" rel="noopener noreferrer" data-i18n="cardSource">Source</a></div>
           </article>
         </div>
       </div>

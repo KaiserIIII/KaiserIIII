@@ -18,7 +18,13 @@ async function check(){
     assert.match(await page.locator('h1').innerText(),/I like making things/);
     assert.match(await page.locator('#inspector-title').innerText(),/Zhixu/);
     assert.equal(await page.locator('body').evaluate(x=>x.scrollWidth<=innerWidth+2),true,'Desktop horizontal overflow');
+    assert.equal(await page.locator('[data-project-card]').count(),7);
+    assert.equal(await page.locator('[data-project-card] [data-feature-proof]').count(),7);
+    assert.equal(await page.locator('[data-project-card] [data-feature-note]').count(),7);
+    assert.ok(await page.locator('.project-actions button').evaluateAll(nodes=>nodes.every(n=>n.getBoundingClientRect().height>=44)));
+    await page.locator('#work').screenshot({path:path.join(SHOTS,'selected-work-desktop.png'),animations:'disabled'});
     await page.locator('[data-lang="zh"]').click();
+    assert.match(await page.locator('[data-feature-proof="videosave"]').innerText(),/故障注入/);
     assert.match(await page.locator('h1').innerText(),/喜欢做点东西/);
     assert.match(await page.locator('#inspector-focus').innerText(),/后端|数据隔离/);
     await page.locator('[data-lang="en"]').click();
@@ -272,6 +278,10 @@ async function check(){
     mobile.on('pageerror',e=>failures.push('mobile '+e.message));
     await mobile.goto(ROOT,{waitUntil:'networkidle',timeout:20000});
     await mobile.locator('.archive-row').first().waitFor();
+    assert.equal(await mobile.locator('[data-project-card]').count(),7);
+    assert.ok(await mobile.locator('.project-actions a').evaluateAll(nodes=>nodes.every(n=>n.getBoundingClientRect().height>=44)));
+    assert.ok(await mobile.locator('[data-project-card]').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+2)));
+    await mobile.locator('#work').screenshot({path:path.join(SHOTS,'selected-work-mobile.png'),animations:'disabled'});
     assert.equal(await mobile.locator('body').evaluate(x=>x.scrollWidth<=innerWidth+2),true,'Mobile horizontal overflow');
     // V7: mobile graph becomes accessible touch cards instead of a wide scrolling canvas.
     assert.equal(await mobile.locator('#graph-frame').evaluate(x=>getComputedStyle(x).display),'none');
