@@ -76,7 +76,7 @@
     });
     [["featureProof","proof"],["featureNote","note"]].forEach(([attribute,key])=>{
       const selector=key==="proof"?"[data-feature-proof]":"[data-feature-note]";
-      $(selector).forEach(node=>{const project=projectById(node.dataset[attribute]);if(project)node.textContent=projectText(project)[key];});
+      $$(selector).forEach(node=>{const project=projectById(node.dataset[attribute]);if(project)node.textContent=projectText(project)[key];});
     });
     const meta = $('meta[name="description"]');
     if (meta) meta.setAttribute("content", translate("metaDescription"));

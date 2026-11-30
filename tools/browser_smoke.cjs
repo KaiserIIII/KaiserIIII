@@ -10,15 +10,16 @@ async function check(){
   const failures=[];
   try{
     const page=await browser.newPage({viewport:{width:1440,height:950},deviceScaleFactor:1});
-    page.on('pageerror',e=>failures.push('desktop '+e.message));
+    page.on('pageerror',e=>{failures.push('desktop '+e.message);console.error('Desktop runtime error:',e.stack||e.message);});
     const response=await page.goto(ROOT,{waitUntil:'networkidle',timeout:20000});
     assert.equal(response.status(),200);
-    await page.locator('.archive-row').first().waitFor();
+    await page.locator('.archive-row').first().waitFor({timeout:10000}).catch(error=>{throw new Error('Portfolio boot failed: '+failures.join('; ')+' / '+error.message);});
     assert.equal(await page.locator('.archive-row').count(),12);
     assert.match(await page.locator('h1').innerText(),/I like making things/);
     assert.match(await page.locator('#inspector-title').innerText(),/Zhixu/);
     assert.equal(await page.locator('body').evaluate(x=>x.scrollWidth<=innerWidth+2),true,'Desktop horizontal overflow');
     assert.equal(await page.locator('[data-project-card]').count(),7);
+    assert.deepEqual(failures,[],'No runtime errors during initial render');
     assert.equal(await page.locator('[data-project-card] [data-feature-proof]').count(),7);
     assert.equal(await page.locator('[data-project-card] [data-feature-note]').count(),7);
     assert.ok(await page.locator('.project-actions button').evaluateAll(nodes=>nodes.every(n=>n.getBoundingClientRect().height>=44)));
