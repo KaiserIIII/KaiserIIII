@@ -13,7 +13,7 @@ window.KAISER_DATA = Object.freeze({
       tech:["Godot","GDScript","Steamworks"],
       en:{tag:"GAME / PRODUCT",short:"A card game where networking, persistence and Workshop content are part of the engineering.",story:"Beyond a playable card game: online state, Steam P2P, mod packages, save compatibility and a repeatable release process.",focus:"Multiplayer state, Steam integration and shipping a real game.",proof:"Playable Steam demo + open engineering case notes.",note:"The game source is private; its public case studies and Steam build are the inspectable evidence."},
       zh:{tag:"游戏 / 产品",short:"卡牌游戏，也是一套包含联机、存档和创意工坊的完整工程实践。",story:"不只是能玩的卡牌游戏，还涉及 Steam P2P、联机状态、模组内容、存档兼容及发布流程。",focus:"多人联机状态、Steam 集成与游戏交付。",proof:"可玩的 Steam Demo + 公开的工程技术案例。",note:"游戏完整源码为私有；公开技术案例与 Steam Demo 可供核验。"},
-      links:[{title:"Steam demo",url:"https://store.steampowered.com/app/4338300/"},{title:"Engineering cases",url:"https://github.com/KaiserIIII/cardcraft-engineering-portfolio"}]
+      links:[{title:"Steam demo",url:"https://store.steampowered.com/app/5107690/"},{title:"Full game",url:"https://store.steampowered.com/app/4338300/"},{title:"Engineering cases",url:"https://github.com/KaiserIIII/cardcraft-engineering-portfolio"}]
     },
     {
       id:"zhixu", name:"Zhixu / 知序", field:"02", group:"systems", domains:["systems","data","verification"],
@@ -89,7 +89,7 @@ window.KAISER_DATA = Object.freeze({
       heroSecond:"Try my Python tools for device testing, a JavaScript download manager and a multiplayer card game built with Godot.",discover:"Try the projects",mainSite:"Main site · kaiseriii.tech",
       scroll:"SCROLL TO EXPLORE",edition:"SELECTED WORK · 2026",
       proofKicker:"DOWNLOADS AND DEMOS",proofTitle:"Try my projects.",
-      proof1:"Download VideoSave",proof1Description:"Resume a download after a network drop.",proof2:"Play CardCraft",proof2Description:"Try the multiplayer card game on Steam.",proof3:"Try QLDeviceCheck",proof3Description:"Simulate a PLC timeout and retest without hardware.",
+      proof1:"Download VideoSave",proof1Description:"Resume a download after a network drop.",proof2:"Play CardCraft",proof2Description:"Build a card and battle the AI in the free solo demo.",proof3:"Try QLDeviceCheck",proof3Description:"Simulate a PLC timeout and retest without hardware.",
       workKicker:"01 / SELECTED WORK",workTitle:"How the projects work.",workSubtitle:"Follow a transfer after a disconnect, trace a citation or check what happens to database permissions after a migration.",
       exploreProject:"Explore case",allProjects:"All projects",product:"Products",systems:"Systems",research:"Research",
       mapKicker:"02 / AN EXPERIMENT",mapTitle:"Follow the connections.",mapSubtitle:"Drag a project, change the lens, or select a node. Different fields often share the same engineering questions.",
@@ -116,7 +116,7 @@ window.KAISER_DATA = Object.freeze({
       discover:"下载与试玩",mainSite:"个人主站 · kaiseriii.tech",
       scroll:"继续向下探索",edition:"精选作品 · 2026",
       proofKicker:"下载与演示",proofTitle:"动手试试。",
-      proof1:"下载 VideoSave",proof1Description:"网络中断后，从上次进度继续下载。",proof2:"试玩《卡制工程》",proof2Description:"在 Steam 体验联机卡牌对战。",proof3:"体验 QLDeviceCheck",proof3Description:"无需硬件，模拟 PLC 超时并复测。",
+      proof1:"下载 VideoSave",proof1Description:"网络中断后，从上次进度继续下载。",proof2:"试玩《卡制工程》",proof2Description:"免费单人试玩，自己造卡，再和 AI 对战。",proof3:"体验 QLDeviceCheck",proof3Description:"无需硬件，模拟 PLC 超时并复测。",
       workKicker:"01 / 精选作品",workTitle:"项目是怎么实现的？",workSubtitle:"从断线后的续传，到回答的引用来源，再到数据库迁移后的权限变化。",
       exploreProject:"展开案例",allProjects:"全部项目",product:"产品",systems:"系统",research:"研究",
       mapKicker:"02 / 一个小实验",mapTitle:"看看它们如何联系。",mapSubtitle:"拖拽项目、切换方向或者点选节点。不同领域常常在解决类似的工程问题。",
