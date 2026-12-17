@@ -13,7 +13,7 @@ window.KAISER_DATA = Object.freeze({
       tech:["Godot","GDScript","Steamworks"],
       en:{tag:"GAME / PRODUCT",short:"A card game where networking, persistence and Workshop content are part of the engineering.",story:"Beyond a playable card game: online state, Steam P2P, mod packages, save compatibility and a repeatable release process.",focus:"Multiplayer state, Steam integration and shipping a real game.",proof:"Playable Steam demo + open engineering case notes.",note:"The game source is private; its public case studies and Steam build are the inspectable evidence."},
       zh:{tag:"游戏 / 产品",short:"卡牌游戏，也是一套包含联机、存档和创意工坊的完整工程实践。",story:"不只是能玩的卡牌游戏，还涉及 Steam P2P、联机状态、模组内容、存档兼容及发布流程。",focus:"多人联机状态、Steam 集成与游戏交付。",proof:"可玩的 Steam Demo + 公开的工程技术案例。",note:"游戏完整源码为私有；公开技术案例与 Steam Demo 可供核验。"},
-      links:[{title:"Steam demo",url:"https://store.steampowered.com/app/5107690/"},{title:"Full game",url:"https://store.steampowered.com/app/4338300/"},{title:"Engineering cases",url:"https://github.com/KaiserIIII/cardcraft-engineering-portfolio"}]
+      links:[{title:"Steam demo",url:"https://store.steampowered.com/app/5107690/"},{title:"Engineering cases",url:"https://github.com/KaiserIIII/cardcraft-engineering-portfolio"},{title:"Full game",url:"https://store.steampowered.com/app/4338300/"}]
     },
     {
       id:"zhixu", name:"Zhixu / 知序", field:"02", group:"systems", domains:["systems","data","verification"],
