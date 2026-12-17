@@ -6,7 +6,7 @@
 
 I'm **Yue Yu**, an Engineering Management undergraduate at Northeast Forestry University with a minor in Computer Science and Technology. I build tools for device testing, document search and large downloads, and a multiplayer card game on Steam.
 
-**[下载 VideoSave / Download](https://github.com/KaiserIIII/videosave/releases/latest)** · **[试玩《卡制工程》/ Steam demo](https://store.steampowered.com/app/4338300/)** · **[设备验收演示 / Device demo](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/DEMO.md)**
+**[下载 VideoSave / Download](https://github.com/KaiserIIII/videosave/releases/latest)** · **[试玩《卡制工程》/ Steam demo](https://store.steampowered.com/app/5107690/)** · **[设备验收演示 / Device demo](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/DEMO.md)**
 
 ## 代表作品 · Selected work
 
@@ -24,7 +24,7 @@ After a disconnect, VideoSave checks the remote file version before resuming fro
 
 A dropped first packet could leave a player without their opponent’s card art. I added acknowledgements and retries for missing images. The public engineering notes also cover lobby cleanup and match message validation.
 
-[Steam 试玩 / Play](https://store.steampowered.com/app/4338300/) · [项目介绍 / Overview](https://kaiseriii.tech/projects/cardcraft/) · [联机设计 / Networking](https://kaiseriiii.github.io/KaiserIIII/?case=cardcraft)
+[免费单人试玩 / Solo demo](https://store.steampowered.com/app/5107690/) · [游戏本体 / Full game](https://store.steampowered.com/app/4338300/) · [项目介绍 / Overview](https://kaiseriii.tech/projects/cardcraft/) · [联机设计 / Networking](https://kaiseriiii.github.io/KaiserIIII/?case=cardcraft)
 
 ### [知序 · Zhixu](https://github.com/KaiserIIII/zhixu)　<sub>FastAPI · SQLAlchemy · RAG</sub>
 
