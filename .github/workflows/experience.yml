@@ -1,4 +1,4 @@
-name: Test portfolio interaction and README motion
+name: Test portfolio interaction and motion preview
 
 on:
   push:
@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: portfolio-visual-testing
@@ -52,7 +52,11 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 --directory experience >/tmp/portfolio-http.log 2>&1 &
           sleep 2
           node tools/browser_smoke.cjs
-      - name: Preserve desktop and mobile screenshots
+      - name: Render the optional motion preview
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 tools/render_motion.py --output qa-shots/portrait-motion.gif
+      - name: Preserve desktop and mobile screenshots and motion preview
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -60,17 +64,5 @@ jobs:
           path: |
             qa-shots/*.png
             qa-shots/*.json
+            qa-shots/portrait-motion.gif
           if-no-files-found: ignore
-      - name: Regenerate profile animation
-        run: |
-          python3 -m pip install Pillow==11.3.0
-          python3 tools/render_motion.py --output assets/portrait-motion.gif
-      - name: Commit changes to the animated profile only on main
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git add assets/portrait-motion.gif
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: refresh profile motion [skip ci]'
-          git push

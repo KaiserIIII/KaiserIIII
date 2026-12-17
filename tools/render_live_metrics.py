@@ -167,12 +167,13 @@ def draw_hero():
     p = [svg_open(1200, 344, "Yue Yu. Engineering management and computer science.")]
     p += [
         rect(44, 43, 5, 257, ACCENT, 2),
-        label(71, 65, "K A I S E R    /    PERSONAL ENGINEERING NOTEBOOK", 15, ACCENT, 650),
-        label(68, 153, "Yue Yu.", 84, INK, 500, serif=True),
-        label(71, 199, "于越  ·  Engineering Management × Computer Science", 19, MUTED, 500),
+        label(71, 65, "K A I S E R    /    SOFTWARE PORTFOLIO", 19, SAGE, 650),
+        label(68, 153, "Yue Yu", 84, INK, 500, serif=True),
+        label(353, 150, "于越", 53, INK, 500),
+        label(71, 199, "Engineering Management × Computer Science  ·  NEFU", 22, MUTED, 500),
         line(71, 219, 680, 219),
-        label(71, 260, "I build systems that can be used, inspected and explained.", 23, INK, 500),
-        label(72, 299, "Products     /     Verification     /     Research artifacts", 16, MUTED),
+        label(71, 262, "Engineering tools, knowledge systems and games", 29, INK, 500),
+        label(72, 303, "Python    /    FastAPI    /    JavaScript    /    Godot", 21, MUTED),
     ]
     # A technical monogram drawn from an actual parametric vector construction,
     # rather than a logo image or a generic third-party GitHub badge.

@@ -28,6 +28,17 @@ async function check(){
     await page.locator('.archive-row').first().waitFor({timeout:10000}).catch(error=>{throw new Error('Portfolio boot failed: '+failures.join('; ')+' / '+error.message);});
     assert.equal(await page.locator('.archive-row').count(),12);
     assert.match(await page.locator('h1').innerText(),/I like making things/);
+    const mainSite = page.locator('.hero-buttons a[href="https://kaiseriii.tech/"]');
+    assert.equal(await mainSite.count(), 1, 'Main portfolio is linked directly in the introduction');
+    assert.match(await mainSite.innerText(), /Main site/);
+    const demos = page.locator('#proof a.proof-item');
+    assert.deepEqual(await demos.evaluateAll(links=>links.map(a=>a.href)), [
+      'https://github.com/KaiserIIII/videosave/releases/latest',
+      'https://store.steampowered.com/app/4338300/',
+      'https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/DEMO.md'
+    ]);
+    assert.deepEqual(await demos.locator('strong').allTextContents(), ['Download VideoSave', 'Play CardCraft', 'Try QLDeviceCheck']);
+    assert.match(await page.locator('[data-feature-proof="videosave"]').innerText(),/4\.27 GiB/);
     assert.match(await page.locator('#inspector-title').innerText(),/Zhixu/);
     assert.equal(await page.locator('body').evaluate(x=>x.scrollWidth<=innerWidth+2),true,'Desktop horizontal overflow');
     assert.equal(await page.locator('[data-project-card]').count(),7);
@@ -39,6 +50,9 @@ async function check(){
     await page.locator('[data-lang="zh"]').click();
     assert.match(await page.locator('[data-feature-proof="videosave"]').innerText(),/故障注入/);
     assert.match(await page.locator('h1').innerText(),/喜欢做点东西/);
+    assert.match(await mainSite.innerText(), /个人主站/);
+    assert.deepEqual(await demos.locator('strong').allTextContents(), ['下载 VideoSave', '试玩《卡制工程》', '体验 QLDeviceCheck']);
+    assert.match(await page.locator('[data-feature-proof="videosave"]').innerText(),/4\.27 GiB/);
     assert.match(await page.locator('#inspector-focus').innerText(),/后端|数据隔离/);
     await page.locator('[data-lang="en"]').click();
     await page.locator('[data-archive-filter="research"]').click();
@@ -307,6 +321,9 @@ async function check(){
     assert.equal(await mobile.locator('.mobile-project-entry:visible').count(),12);
     await mobile.locator('[data-lang="zh"]').click();
     assert.match(await mobile.locator('h1').innerText(),/喜欢做点东西/);
+    assert.equal(await mobile.locator('.hero-buttons a[href="https://kaiseriii.tech/"]').isVisible(), true);
+    assert.equal(await mobile.locator('#proof a.proof-item:visible').count(),3);
+    assert.ok(await mobile.locator('#proof a.proof-item').evaluateAll(links=>links.every(a=>a.getBoundingClientRect().right<=innerWidth+1)));
     await mobile.locator('#archive-query').fill('CardCraft');
     assert.equal(await mobile.locator('.archive-row').count(),1);
     await mobile.locator('#archive-query').fill('');

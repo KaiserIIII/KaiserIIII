@@ -1,91 +1,83 @@
-# Yue Yu · 于越
+<a href="https://kaiseriii.tech/"><img src="./assets/profile-hero.svg" width="100%" alt="于越 · Yue Yu — 工程工具、知识系统与联机游戏 · Open my main site at kaiseriii.tech"></a>
 
-**Engineering Management × Computer Science**  
-Northeast Forestry University · 东北林业大学 · Computer Science & Technology minor
+**[个人主站 · kaiseriii.tech](https://kaiseriii.tech/)**　·　[项目集 / Projects](https://kaiseriii.tech/projects/)　·　[联系我 / Email](mailto:hello@kaiseriii.me)　·　[GitHub 实验室 / Lab](https://kaiseriiii.github.io/KaiserIIII/)
 
-I build software for real engineering problems, then test what breaks.  
-将真实的工程问题转化为软件，并通过实验验证系统的边界。
+我是**于越**，东北林业大学工程管理本科生，辅修计算机科学与技术。我用 Python 做设备验收和知识检索，用 JavaScript 处理大文件下载，也用 Godot 做联机卡牌游戏。
 
-[**Explore interactive portfolio ↗**](https://kaiseriiii.github.io/KaiserIIII/) · [Steam demo](https://store.steampowered.com/app/4338300/) · [Personal website](https://kaiseriii.tech/) · [Repositories](https://github.com/KaiserIIII?tab=repositories)
+I'm **Yue Yu**, an Engineering Management undergraduate at Northeast Forestry University with a minor in Computer Science and Technology. I build tools for device testing, document search and large downloads, and a multiplayer card game on Steam.
 
----
+**[下载 VideoSave / Download](https://github.com/KaiserIIII/videosave/releases/latest)** · **[试玩《卡制工程》/ Steam demo](https://store.steampowered.com/app/4338300/)** · **[设备验收演示 / Device demo](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/DEMO.md)**
 
-<p align="center"><a href="https://kaiseriiii.github.io/KaiserIIII/"><img src="./assets/profile-hero.svg" width="100%" alt="Yue Yu — personal engineering notebook. Open the interactive portfolio."/></a></p>
+## 代表作品 · Selected work
 
-### 01 / Selected work · 代表作品
+### [VideoSave · 视频快存](https://github.com/KaiserIIII/videosave)　<sub>JavaScript · HTTP Range · SHA-256</sub>
 
-Seven representative projects, each with inspectable evidence and a stated scope. / 七项代表作品，每项提供公开证据与适用边界。
+断网后，下载器核对远端文件版本，再从本地检查点续传。v1.3.3 的 4 次受控故障测试共校验 4.27 GiB 数据，文件哈希全部匹配。
 
-| Project / 项目 | Evidence & scope / 证据与边界 |
-| :--- | :--- |
-| **[VideoSave](https://github.com/KaiserIIII/videosave)**<br>JavaScript · HTTP Range · MCP<br>Released v1.3.3 / 已发布<br>Resumable local media transfer / 本地媒体续传 | [11 assets; 4.27 GiB fault-injection tests / 11 个发布资产；4.27 GiB 故障注入文件](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=videosave)<br><sub>Android beta; controlled tests ≠ universal compatibility. / Android 为 Beta；测试不代表全站兼容。</sub> |
-| **[CardCraft Engineering](https://github.com/KaiserIIII/cardcraft-engineering-portfolio)**<br>Godot · Steamworks · P2P<br>Playable demo / 可玩 Demo<br>Multiplayer card game and Workshop / 联机卡牌游戏与创意工坊 | [Steam demo / 公开试玩](https://store.steampowered.com/app/4338300/) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=cardcraft)<br><sub>Full game source is private. / 完整游戏源码未公开。</sub> |
-| **[Zhixu / 知序](https://github.com/KaiserIIII/zhixu)**<br>FastAPI · RAG · SQLAlchemy<br>Open-source system / 开源系统<br>Tenant-scoped knowledge workflows / 多租户知识工作流 | [120 backend + 33 frontend tests / 153 项测试记录](https://github.com/KaiserIIII/zhixu/blob/main/docs/verification.md) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=zhixu)<br><sub>Dated fixtures, not production-scale validation. / 受控测试，不等于生产验收。</sub> |
-| **[Construction Cost Analyzer](https://github.com/KaiserIIII/construction-cost-analyzer)**<br>Python · Decimal · BOQ<br>Open-source toolkit / 开源工具<br>Auditable measurement, rates and appraisal / 计量、组价与开发评价 | [1,500 official ONS index observations / 1,500 条官方指数观测值](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/data-sources.md) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=cost)<br><sub>Educational and analytical; no universal regulatory compliance. / 学习分析用途，不代表普遍合规。</sub> |
-| **[WiFiScope](https://github.com/KaiserIIII/WiFiScope)**<br>Python · TCP/TLS · PCAP<br>Published desktop build / 已发布桌面版<br>Local network evidence / 本地网络证据 | [Windows portable release / Windows 便携版](https://github.com/KaiserIIII/WiFiScope/releases/latest) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=wifiscope)<br><sub>Physical network coverage is bounded. / 实际网络覆盖有限。</sub> |
-| **[LangBot Pipeline](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline)**<br>Python · SQLite · SHA-256<br>Installable plugin / 可安装插件<br>Version-aware attachment ingestion / 版本感知附件解析 | [Library + parser plugin / 公开库与解析插件](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline/tree/main/langbot_plugin) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=langbot)<br><sub>Vision needs a configured callback. / 图片理解需要配置视觉回调。</sub> |
-| **[MigrationWitness](https://github.com/KaiserIIII/migrationwitness)**<br>PostgreSQL · SQL · Python<br>Reproduced failure / 真实故障复现<br>Migration privilege regression / 迁移权限回归 | [PostgreSQL 16/17 experiments / 实验与对照](https://github.com/KaiserIIII/migrationwitness/blob/main/PG_OSC_197_RESULTS.md) · [Case / 拆解](https://kaiseriiii.github.io/KaiserIIII/?case=migrationwitness)<br><sub>Specific regression, not every migration tool. / 针对特定工具和问题。</sub> |
+After a disconnect, VideoSave checks the remote file version before resuming from a local checkpoint. All four controlled fault-injection tests in v1.3.3 matched the expected hashes across 4.27 GiB.
 
-**Product views / 真实产品界面:** [VideoSave desktop](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/screenshots/console-desktop.png) · [Zhixu workflow](https://github.com/KaiserIIII/zhixu/blob/main/docs/images/workflow.jpg) · [Cost Analyzer workspace](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/images/workspace.jpg). Screenshots are source artifacts, not benchmark results.
+[桌面界面 / Screenshot](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/screenshots/console-desktop.png) · [测试数据 / Test data](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json) · [续传设计 / Case study](https://kaiseriiii.github.io/KaiserIIII/?case=videosave)
+
+### [CardCraft · 卡制工程](https://github.com/KaiserIIII/cardcraft-engineering-portfolio)　<sub>Godot · Steamworks · P2P</sub>
+
+联机时，如果首个数据包丢失，对手就可能看不到自定义卡面。我用接收确认和重试补传卡面，并把房间管理和对局消息校验写进了工程笔记。
+
+A dropped first packet could leave a player without their opponent’s card art. I added acknowledgements and retries for missing images. The public engineering notes also cover lobby cleanup and match message validation.
+
+[Steam 试玩 / Play](https://store.steampowered.com/app/4338300/) · [项目介绍 / Overview](https://kaiseriii.tech/projects/cardcraft/) · [联机设计 / Networking](https://kaiseriiii.github.io/KaiserIIII/?case=cardcraft)
+
+### [知序 · Zhixu](https://github.com/KaiserIIII/zhixu)　<sub>FastAPI · SQLAlchemy · RAG</sub>
+
+团队可以搭建文档检索流程，从回答中的引用回到原文。使用临时数据库和模拟服务的测试覆盖租户隔离、引用和任务恢复，记录了 120 项后端和 33 项前端测试通过。
+
+Teams can build retrieval workflows and trace answers back to source passages. Tests cover tenant isolation, citations and recovery. The recorded run passed 120 backend and 33 frontend tests using temporary databases and simulated services.
+
+[流程编辑器 / Screenshot](https://github.com/KaiserIIII/zhixu/blob/main/docs/images/workflow.jpg) · [测试记录 / Tests](https://github.com/KaiserIIII/zhixu/blob/main/docs/verification.md) · [检索设计 / Retrieval](https://kaiseriiii.github.io/KaiserIIII/?case=zhixu)
+
+### [QLDeviceCheck · 设备验收](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux)　<sub>Python · Modbus · Web</sub>
+
+无需接入硬件。演示里有三台模拟设备，其中一台 PLC 超时。修复后只复测这一台，并在报告中保留原始结果和复测范围。
+
+The demo simulates a PLC timeout on one of three devices. Retest just that device after the fix and compare both reports to see exactly which checks ran again.
+
+[演示步骤 / Run the demo](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/DEMO.md) · [工作台 / Screenshot](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/screenshots/overview.png) · [项目介绍 / Overview](https://kaiseriii.tech/projects/qldevicecheck/)
+
+## 更多工程项目 · More engineering work
+
+- **[Construction Cost Analyzer](https://github.com/KaiserIIII/construction-cost-analyzer)** · Python<br>
+  从工程量和单价生成工程量清单，导出时保留计价依据。Build a bill of quantities from measurements and unit rates, with pricing assumptions in the export. [工作台 / UI](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/images/workspace.jpg) · [在线算例 / Interactive example](https://kaiseriii.tech/projects/construction-cost-analyzer/lab/) · [实现 / Case](https://kaiseriiii.github.io/KaiserIIII/?case=cost)
+- **[WiFiScope](https://github.com/KaiserIIII/WiFiScope)** · Python / Tk<br>
+  记录 Wi-Fi 信号，检查 TCP 和 TLS 连接，生成脱敏报告。Map Wi-Fi signal strength, check TCP and TLS connections and export redacted reports. [Windows 便携版 / Download](https://github.com/KaiserIIII/WiFiScope/releases/latest) · [实现 / Case](https://kaiseriiii.github.io/KaiserIIII/?case=wifiscope)
+- **[LangBot Attachment Pipeline](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline)** · SQLite / SHA-256<br>
+  同名附件更新后，按内容哈希读取对应版本，避免混入旧文档。Match attachments by content hash so a revised document stays separate from older files with the same name. [插件 / Plugin](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline/tree/main/langbot_plugin) · [实现 / Case](https://kaiseriiii.github.io/KaiserIIII/?case=langbot)
+- **[MigrationWitness](https://github.com/KaiserIIII/migrationwitness)** · PostgreSQL / SQL<br>
+  在 PostgreSQL 16 和 17 上复现了 pg-osc 迁移成功后业务账号丢失读写权限的问题。In six controlled runs, pg-osc exited successfully but the application role lost read and write access. [对照实验 / Controls](https://github.com/KaiserIIII/migrationwitness/blob/main/PG_OSC_197_RESULTS.md) · [实现 / Case](https://kaiseriiii.github.io/KaiserIIII/?case=migrationwitness)
 
 <details>
-<summary><b>Verification workflows / 持续集成</b></summary>
+<summary><b>研究与复现 · Research and reproducibility</b></summary>
 
-[![VideoSave verification](https://github.com/KaiserIIII/videosave/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/videosave/actions/workflows/verify.yml) [![Portfolio workflow](https://github.com/KaiserIIII/KaiserIIII/actions/workflows/experience.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/KaiserIIII/actions/workflows/experience.yml) [![Cost analyzer workflow](https://github.com/KaiserIIII/construction-cost-analyzer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/construction-cost-analyzer/actions/workflows/test.yml) [![Zhixu workflow](https://github.com/KaiserIIII/zhixu/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/zhixu/actions/workflows/ci.yml) [![WiFiScope workflow](https://github.com/KaiserIIII/WiFiScope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/WiFiScope/actions/workflows/ci.yml) [![MigrationWitness workflow](https://github.com/KaiserIIII/migrationwitness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KaiserIIII/migrationwitness/actions/workflows/ci.yml)
-
-Workflow badges report hosted checks, not production readiness. / CI 通过不代表生产环境验收。
+- [ReproShift](https://github.com/KaiserIIII/reproshift-artifact) — 历史 Python 依赖的兼容性与约束修复。Dependency resolution and constraint repair in historical Python environments.
+- [Return-to-Source Hysteresis](https://github.com/KaiserIIII/return-to-source-hysteresis) — 测试时自适应后，模型回到原分布时的行为。How adapted models behave when inputs return to the source distribution.
+- [Research Discovery](https://github.com/KaiserIIII/research-discovery) · [CS Nature Paper](https://github.com/KaiserIIII/cs-nature-paper-skill) — 从选题到实验记录和结论溯源。Tools for research questions, protocols and tracing claims back to results.
 
 </details>
 
-Want a quick introduction? / 想快速了解我的作品？[Follow a guided story / 双语互动导览 ↗](https://kaiseriiii.github.io/KaiserIIII/?trail=verify&note=1)
-
-Curious how projects connect? / 想知道两个不同领域的项目有什么联系？[Explore a side-by-side comparison ↗](https://kaiseriiii.github.io/KaiserIIII/?compare=zhixu,migrationwitness#compare)
-
-Try a real interaction / 亲手运行两个简化的工程故障实验：[Reliability Lab ↗](https://kaiseriiii.github.io/KaiserIIII/?lab=permission#lab) · [Tenant Boundary ↗](https://kaiseriiii.github.io/KaiserIIII/?lab=retrieval#lab)
-
 <details>
-<summary><b>Engineering evidence / 工程证据矩阵</b></summary>
+<summary><b>工程实验室与项目索引 · Interactive lab and project index</b></summary>
 
-<img src="./assets/evidence-board.svg" width="100%" alt="Documented engineering evidence, with public artifacts and verification scope." />
+[互动导览 / Guided tour](https://kaiseriiii.github.io/KaiserIIII/?trail=verify&note=1) · [权限实验 / Permissions](https://kaiseriiii.github.io/KaiserIIII/?lab=permission#lab) · [租户隔离 / Tenant isolation](https://kaiseriiii.github.io/KaiserIIII/?lab=retrieval#lab) · [项目对比 / Compare](https://kaiseriiii.github.io/KaiserIIII/?compare=zhixu,migrationwitness#compare)
+
+**测试工具 / Testing** · [DeskTrace](https://github.com/KaiserIIII/desktrace) · [ImportProof](https://github.com/KaiserIIII/importproof) · [CancelProof](https://github.com/KaiserIIII/cancelproof) · [PatchVerdict](https://github.com/KaiserIIII/patchverdict-lab) · [Calendar Migration Auditor](https://github.com/KaiserIIII/calendar-migration-auditor)
+
+**工作流 / Workflows** · [RelayDesk](https://github.com/KaiserIIII/relaydesk) · [CourseRelay](https://github.com/KaiserIIII/courserelay) · [Claude ↔ Codex](https://github.com/KaiserIIII/claude-codex-bridge)
+
+**早期原型 / Prototypes** · [将军模拟器](https://github.com/KaiserIIII/jiangjun) · [校园无人机巡检 / UAV inspection](https://github.com/KaiserIIII/-UAV-inspection-task-management-system-in-college-parks)
+
+<img src="./assets/project-atlas.svg" width="100%" alt="Project map connecting software, data and research">
+<img src="./assets/live-dashboard.svg" width="100%" alt="Public repository and language statistics">
+
+[实验室源码 / Lab source](https://github.com/KaiserIIII/KaiserIIII/tree/main/experience) · [自动检查 / Checks](https://github.com/KaiserIIII/KaiserIIII/actions) · [展示规范 / Design](./docs/PORTFOLIO_STANDARD.md)
 
 </details>
 
-### 02 / Research & reproducibility · 实验与研究
-
-I like experiments that reveal *why* something fails or behaves unexpectedly. I try to keep the methods and limitations alongside the code. 我会保留实验方法、真实环境记录和不符合预期的结果，而不是只留下漂亮的结论。
-
-- **[MigrationWitness](https://github.com/KaiserIIII/migrationwitness)** — a real PostgreSQL 16/17 migration-permission regression and independent application-contract checks. / 数据库迁移权限问题的实证复现。
-- **[ReproShift](https://github.com/KaiserIIII/reproshift-artifact)** — reproducibility and dependency compatibility across historical Python environments. / 历史依赖环境与可复现性。
-- **[Return-to-Source Hysteresis](https://github.com/KaiserIIII/return-to-source-hysteresis)** — test-time adaptation experiments, including negative findings. / 测试时自适应实验。
-- **[CS Nature Paper Skill](https://github.com/KaiserIIII/cs-nature-paper-skill)** — research workflows, evidence tracking and experimental review. / 科研流程与证据管理。
-
-### 03 / Explore the system · 交互作品集
-
-<p align="center">
-  <img src="./assets/project-atlas.svg" width="100%" alt="An editorial map connecting software architecture, data, verification and research to representative public repositories."/>
-</p>
-
-**Search the work, not a skill score:** press Ctrl/⌘ K in the portfolio and ask about database reliability, published products, or construction computing. The local bilingual retrieval engine links each result to its source and limits.
-
-There's also an [interactive portfolio ↗](https://kaiseriiii.github.io/KaiserIIII/) with original motion graphics, draggable relationships, a searchable archive, **side-by-side project comparisons**, and source-linked system blueprints. [Source ↗](https://github.com/KaiserIIII/KaiserIIII/tree/main/experience)
-
-也可以打开[在线交互作品集 ↗](https://kaiseriiii.github.io/KaiserIIII/)看看动态设计、可比较的项目关系、快捷搜索、中英双语和可以逐步探索的系统剖面；[完整源码](https://github.com/KaiserIIII/KaiserIIII/tree/main/experience)可以直接查看。
-
-<details>
-<summary><b>More projects / 更多项目</b></summary>
-
-**Earlier prototypes / 早期原型:** [General Simulator](https://github.com/KaiserIIII/jiangjun) · [Campus UAV Inspection Manager](https://github.com/KaiserIIII/-UAV-inspection-task-management-system-in-college-parks) · [Claude ↔ Codex Bridge](https://github.com/KaiserIIII/claude-codex-bridge). Aseprite Builder is a fork and is not presented as an original product.
-
-**Software & tools:** [QLDeviceCheck](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux) · [ImportProof](https://github.com/KaiserIIII/importproof) · [DeskTrace](https://github.com/KaiserIIII/desktrace) · [CancelProof](https://github.com/KaiserIIII/cancelproof) · [LangBot Attachment Pipeline](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline)
-
-**Research & workflows:** [Research Discovery](https://github.com/KaiserIIII/research-discovery) · [Calendar Migration Auditor](https://github.com/KaiserIIII/calendar-migration-auditor) · [RelayDesk](https://github.com/KaiserIIII/relaydesk) · [CourseRelay](https://github.com/KaiserIIII/courserelay)
-
-**Public GitHub metadata:** The following image is generated from public-repository data only, not a score of ability.
-
-<img src="./assets/live-dashboard.svg" width="100%" alt="Public GitHub repositories and source language distribution."/>
-
-</details>
-
-<p align="center"><sub>Curiosity across disciplines · Build / Test / Learn</sub></p>
-
-<sub>[Editorial & engineering standard / 展示与工程规范](./docs/PORTFOLIO_STANDARD.md) · [Verification / 验证记录](https://github.com/KaiserIIII/KaiserIIII/actions)</sub>
+**[kaiseriii.tech](https://kaiseriii.tech/)** · [hello@kaiseriii.me](mailto:hello@kaiseriii.me)
