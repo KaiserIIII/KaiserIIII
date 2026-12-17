@@ -34,7 +34,7 @@ async function check(){
     const demos = page.locator('#proof a.proof-item');
     assert.deepEqual(await demos.evaluateAll(links=>links.map(a=>a.href)), [
       'https://github.com/KaiserIIII/videosave/releases/latest',
-      'https://store.steampowered.com/app/4338300/',
+      'https://store.steampowered.com/app/5107690/',
       'https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/DEMO.md'
     ]);
     assert.deepEqual(await demos.locator('strong').allTextContents(), ['Download VideoSave', 'Play CardCraft', 'Try QLDeviceCheck']);
