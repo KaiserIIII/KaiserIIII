@@ -2,9 +2,9 @@
 
 **[个人主站 · kaiseriii.tech](https://kaiseriii.tech/)**　·　[一页简历 / Résumé](https://kaiseriii.tech/resume/)　·　[联系我 / Email](mailto:hello@kaiseriii.me)　·　[GitHub 实验室 / Lab](https://kaiseriiii.github.io/KaiserIIII/)
 
-我是**于越**，东北林业大学工程管理本科生，辅修计算机科学与技术。我用 Python 做设备验收和知识检索，用 JavaScript 处理大文件下载，也用 Godot 做联机卡牌游戏。
+我是**于越**，东北林业大学工程管理本科生，辅修计算机科学与技术。我做 **Python 后端与 AI 应用**，也用 Godot 做联机卡牌游戏。下面三个工程案例都从同一个问题出发。界面显示“成功”时，我们到底验证了什么？
 
-I'm **Yue Yu**, an Engineering Management undergraduate at Northeast Forestry University with a minor in Computer Science and Technology. I build tools for device testing, document search and large downloads, and a multiplayer card game on Steam.
+I'm **Yue Yu**, an Engineering Management undergraduate at Northeast Forestry University with a minor in Computer Science and Technology. I build **Python backends and AI applications**, plus a multiplayer card game in Godot. Three of my projects explore the same question. When the screen says “success”, what did we actually verify?
 
 **[下载 VideoSave / Download](https://github.com/KaiserIIII/videosave/releases/latest)** · **[试玩《卡制工程》/ Steam demo](https://store.steampowered.com/app/5107690/)** · **[设备验收演示 / Device demo](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/DEMO.md)**
 
@@ -12,11 +12,29 @@ I'm **Yue Yu**, an Engineering Management undergraduate at Northeast Forestry Un
 
 ### [VideoSave · 视频快存](https://github.com/KaiserIIII/videosave)　<sub>JavaScript · HTTP Range · SHA-256</sub>
 
-断网后，下载器核对远端文件版本，再从本地检查点续传。v1.3.3 的 4 次受控故障测试共校验 4.27 GiB 数据，文件哈希全部匹配。
+文件大小相同，内容也可能变了。VideoSave 在拼接分片前核对远端版本。v1.3.3 的四次受控故障测试共校验 4.27 GiB，四个文件的哈希全部匹配。
 
-After a disconnect, VideoSave checks the remote file version before resuming from a local checkpoint. All four controlled fault-injection tests in v1.3.3 matched the expected hashes across 4.27 GiB.
+Two files can have the same size and different contents. VideoSave checks the remote version before joining ranges. All four files matched their expected hashes across 4.27 GiB of controlled fault tests in v1.3.3.
 
-[桌面界面 / Screenshot](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/screenshots/console-desktop.png) · [测试数据 / Test data](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json) · [续传设计 / Case study](https://kaiseriiii.github.io/KaiserIIII/?case=videosave)
+[复现版本切换 / Replay a file change](https://github.com/KaiserIIII/videosave/blob/main/docs/range-recovery.md) · [测试数据 / Test data](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/compatibility-data/v1.3.3-large-file-integrity.json) · [桌面界面 / Screenshot](https://github.com/KaiserIIII/videosave/blob/v1.3.3/docs/screenshots/console-desktop.png) · [续传设计 / Case study](https://kaiseriiii.github.io/KaiserIIII/?case=videosave)
+
+[VideoSave Commons · Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/videosave-commons/)　独立扩展，专用于 Wikimedia Commons 的 WebM 和 Ogg 原文件。A separate Firefox extension for original WebM and Ogg files on Wikimedia Commons.
+
+### [知序 · Zhixu](https://github.com/KaiserIIII/zhixu)　<sub>FastAPI · SQLAlchemy · RAG</sub>
+
+团队用知序检索文档，从回答里的引用回到原文。在四道中文测试题中，排第一的文档可能来自另一个团队。知序用 SQL 复核每条候选的权限，找不到可用证据时跳过模型调用。
+
+Zhixu links answers to their sources. In a four-question Chinese test, the top search hit can belong to another team. The API checks access in SQL and skips the model call when no authorized evidence remains.
+
+[四题复现 / Replay four queries](https://github.com/KaiserIIII/zhixu/blob/main/docs/retrieval-replay.md) · [流程编辑器 / Screenshot](https://github.com/KaiserIIII/zhixu/blob/main/docs/images/workflow.jpg) · [测试记录 / Tests](https://github.com/KaiserIIII/zhixu/blob/main/docs/verification.md) · [检索设计 / Retrieval](https://kaiseriiii.github.io/KaiserIIII/?case=zhixu)
+
+### [QLDeviceCheck · 设备验收](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux)　<sub>Python · Modbus · SQLite</sub>
+
+三台设备里一台 PLC 超时。维修后单独复测它，结果是 1/1 通过。能确认的是这台 PLC 恢复了通信。换个工位，即便 3/3 通过，也不能替原工位签收。
+
+One PLC times out in a three-device simulation. A 1/1 retest confirms its recovery. Even a 3/3 pass at another station cannot clear the original unit. Run all three comparisons with Python alone.
+
+[复测对照 / Run the controls](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/retest-scope.md) · [工作台 / Screenshot](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/screenshots/overview.png) · [项目介绍 / Overview](https://kaiseriii.tech/projects/qldevicecheck/)
 
 ### [CardCraft · 卡制工程](https://github.com/KaiserIIII/cardcraft-engineering-portfolio)　<sub>Godot · Steamworks · P2P</sub>
 
@@ -26,21 +44,11 @@ A dropped first packet could leave a player without their opponent’s card art.
 
 [免费单人试玩 / Solo demo](https://store.steampowered.com/app/5107690/) · [游戏本体 / Full game](https://store.steampowered.com/app/4338300/) · [项目介绍 / Overview](https://kaiseriii.tech/projects/cardcraft/) · [联机设计 / Networking](https://kaiseriiii.github.io/KaiserIIII/?case=cardcraft)
 
-### [知序 · Zhixu](https://github.com/KaiserIIII/zhixu)　<sub>FastAPI · SQLAlchemy · RAG</sub>
+### 试出了不同结果？ · Got a different result?
 
-团队可以搭建文档检索流程，从回答中的引用回到原文。使用临时数据库和模拟服务的测试覆盖租户隔离、引用和任务恢复，记录了 120 项后端和 33 项前端测试通过。
+欢迎用合成样例告诉我哪一步和预期不同，请隐去私人信息。A small example with synthetic data helps me reproduce the problem and write a regression test.
 
-Teams can build retrieval workflows and trace answers back to source passages. Tests cover tenant isolation, citations and recovery. The recorded run passed 120 backend and 33 frontend tests using temporary databases and simulated services.
-
-[流程编辑器 / Screenshot](https://github.com/KaiserIIII/zhixu/blob/main/docs/images/workflow.jpg) · [测试记录 / Tests](https://github.com/KaiserIIII/zhixu/blob/main/docs/verification.md) · [检索设计 / Retrieval](https://kaiseriiii.github.io/KaiserIIII/?case=zhixu)
-
-### [QLDeviceCheck · 设备验收](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux)　<sub>Python · Modbus · Web</sub>
-
-无需接入硬件。演示里有三台模拟设备，其中一台 PLC 超时。修复后只复测这一台，并在报告中保留原始结果和复测范围。
-
-The demo simulates a PLC timeout on one of three devices. Retest just that device after the fix and compare both reports to see exactly which checks ran again.
-
-[演示步骤 / Run the demo](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/DEMO.md) · [工作台 / Screenshot](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/docs/screenshots/overview.png) · [项目介绍 / Overview](https://kaiseriii.tech/projects/qldevicecheck/)
+[下载异常 / Downloads](https://github.com/KaiserIIII/videosave/issues/new/choose) · [检索与引用 / Retrieval](https://github.com/KaiserIIII/zhixu/issues/new?template=retrieval.md) · [复测判定 / Retests](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/issues/new?template=acceptance.md)
 
 ## 更多工程项目 · More engineering work
 
