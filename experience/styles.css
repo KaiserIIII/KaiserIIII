@@ -64,14 +64,37 @@ svg{max-width:100%}img{max-width:100%}
 .scroll-line{display:inline-block;height:1px;width:53px;background:var(--terra)}
 .hero-art{position:relative;min-height:580px;align-self:stretch;display:flex;align-items:center;justify-content:center;isolation:isolate;perspective:900px}
 .hero-art:before{content:"";position:absolute;inset:12% 7%;border-radius:50%;background:radial-gradient(circle,#dbc3af4f,transparent 65%);filter:blur(42px);z-index:-1}
-.hero-art svg{width:min(100%,620px);max-height:690px;overflow:visible;filter:drop-shadow(0 14px 35px #6e4b3e08);transform:translate3d(var(--pointer-x,0px),var(--pointer-y,0px),0);transition:transform .6s var(--ease)}
-.hero-art-label,.hero-art-footer{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;color:#a39385;font:600 10px var(--mono);letter-spacing:1.2px}
-.hero-art-label{top:35px}.hero-art-footer{bottom:33px}.orbit-label{font:700 11px var(--mono);fill:#a18c7d;letter-spacing:3px}
-.hero-rings{transform-origin:316px 317px;animation:orbit-rotation 80s linear infinite}
-.hero-diagrams{animation:orbital-breathe 10s ease-in-out infinite alternate}
-.hero-floating{transform-origin:316px 317px;animation:float-field 14s ease-in-out infinite alternate}
-.hero-plot-point{transform:translate(102px,185px)}
-@keyframes orbit-rotation{to{transform:rotate(360deg)}}@keyframes orbital-breathe{to{opacity:.55}}@keyframes float-field{to{transform:rotate(6deg)}}
+.hero-art svg{width:min(100%,620px);max-height:690px;overflow:visible}
+.hero-art-label,.hero-art-footer{position:absolute;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between;font:600 10px var(--mono);letter-spacing:1.2px}
+.hero-art-label{top:35px}.hero-art-footer{bottom:22px}
+#orbit-pause{display:none;width:44px;height:44px;background:var(--paper);color:var(--ink);border:1px solid #c5b5a2;border-radius:50%}
+#orbit-pause:hover{background:var(--card);border-color:var(--terra)}
+.signal use:not(:first-child){stroke-dasharray:.01 99.99}
+.reverse{stroke-dashoffset:-40}
+@media(prefers-reduced-motion:no-preference){
+  body.js #orbit-pause{display:block}
+  .hero-art svg{transform:rotateX(calc(var(--y,0)*-19deg)) rotateY(calc(var(--x,0)*22deg))}
+  .core{transform:translate(calc(var(--x,0)*46px),calc(var(--y,0)*46px))}
+  .hero-art svg,.core{transition:transform .65s var(--ease)}
+  .layer{animation:unfold 1.4s var(--ease) backwards}
+  .tracks{animation-delay:.16s}.hub{animation-delay:.32s}
+  .hero-rings{animation:turn 60s linear infinite}
+  .signal{animation:travel 8s linear infinite}
+  .signal.reverse{animation:travel 12s -5s linear infinite reverse}
+  body:not(.js) #hero-orbit *,.paused .layer{animation:none}
+  .hero-art:is(.paused,.idle) *{animation-play-state:paused}
+  .proof-item:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--terra);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .proof-item:is(:hover,:focus-visible):after{transform:scaleX(1)}
+  .proof-item:is(:hover,:focus-visible) .proof-icon{animation:index-turn .65s var(--ease)}
+  .project-card:is(:hover,:focus-within) .project-flow-nodes span{animation:step-in .65s var(--ease)}
+  .project-card .project-flow-nodes span:nth-child(3){animation-delay:.12s}
+  .project-card .project-flow-nodes span:nth-child(5){animation-delay:.24s}
+}
+@keyframes unfold{from{opacity:0;transform:rotate(-33deg) scale(.5)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes index-turn{from{transform:rotate(-55deg) scale(.75)}}
+@keyframes travel{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes step-in{40%{transform:translateY(-4px);border-color:var(--project-accent)}}
 body.js .intro-reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 body.js .intro-reveal.is-visible{opacity:1;transform:none}
 .intro-reveal:nth-child(2){transition-delay:.08s!important}.intro-reveal:nth-child(3){transition-delay:.17s!important}.intro-reveal:nth-child(4){transition-delay:.23s!important}

@@ -25,7 +25,6 @@
   let commandSelection = 0;
   let commandHits = [];
   let graphVisible = true;
-  let heroVisible = true;
   const namespace = "http://www.w3.org/2000/svg";
 
   function translate(key) { return (data.text[locale] && data.text[locale][key]) || data.text.en[key] || key; }
@@ -130,26 +129,23 @@
     if (target) navObserver.observe(target);
   });
 
-  // Hero: one pointer-responsive generative artwork, no enormous background video.
-  const heroArt = $("#hero-art");
-  const plotPoint = $("#hero-plot-point");
-  if (heroArt) {
-    heroArt.addEventListener("pointermove", event => {
-      if (prefersReduced.matches) return;
-      const b = heroArt.getBoundingClientRect();
-      const x = (event.clientX - b.left - b.width/2) / Math.max(1,b.width);
-      const y = (event.clientY - b.top - b.height/2) / Math.max(1,b.height);
-      heroArt.style.setProperty("--pointer-x", (x*15).toFixed(1) + "px");
-      heroArt.style.setProperty("--pointer-y", (y*15).toFixed(1) + "px");
-    }, { passive:true });
-    heroArt.addEventListener("pointerleave", () => {
-      heroArt.style.setProperty("--pointer-x", "0px");
-      heroArt.style.setProperty("--pointer-y", "0px");
-    });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; }, { threshold:0 }).observe(heroArt);
-    }
-  }
+  const hero = $("#hero-art"), pause = $("#orbit-pause");
+  const resetDepth = () => ["--x","--y"].forEach(k=>hero.style.removeProperty(k));
+  hero.addEventListener("pointermove", e => {
+    if (e.pointerType==="touch" || prefersReduced.matches || hero.classList.contains("paused")) return;
+    const b=hero.getBoundingClientRect();
+    hero.style.setProperty("--x",(e.clientX-b.left)/b.width-.5);
+    hero.style.setProperty("--y",(e.clientY-b.top)/b.height-.5);
+  },{passive:true});
+  hero.addEventListener("pointerleave",resetDepth);
+  pause.onclick=()=>{
+    const stopped=hero.classList.toggle("paused");
+    pause.setAttribute("aria-pressed",stopped);
+    pause.textContent=stopped?"▶":"Ⅱ";
+    resetDepth();
+  };
+  if("IntersectionObserver" in window)
+    new IntersectionObserver(([entry])=>hero.classList.toggle("idle",!entry.isIntersecting)).observe(hero);
   function cubicCoordinates(points, t) {
     const u = 1-t;
     return {
@@ -275,7 +271,7 @@
       graphGroups.set(project.id,{group,plate,title,pin,index});
     });
     if("IntersectionObserver" in window) {
-      new IntersectionObserver(entries=>{graphVisible=entries[0].isIntersecting;},{threshold:0}).observe(graph);
+      new IntersectionObserver(entries=>{graphVisible=entries[0].isIntersecting;syncAnimation();},{threshold:0}).observe(graph);
     }
     buildMobileIndex();
     updateGraph();
@@ -360,7 +356,10 @@
     const words=projectText(project);
     $("#inspector-index").textContent="PROJECT / "+project.field;
     $("#inspector-tag").textContent=words.tag;
-    $("#inspector-title").textContent=project.name;
+    const title=$("#inspector-title");
+    if(title.textContent!==project.name && !prefersReduced.matches)
+      $(".inspector-main").animate?.([{opacity:.45,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:380,easing:"ease-out"});
+    title.textContent=project.name;
     $("#inspector-story").textContent=words.story;
     $("#inspector-focus").textContent=words.focus;
     $("#inspector-limit").textContent=words.note;
@@ -425,11 +424,6 @@
   let animationFrame=0;
   function animate(time){
     if(!prefersReduced.matches&&!document.hidden){
-      if(heroVisible&&plotPoint){
-        const t=(time*.00012)%1;
-        const p=cubicCoordinates([[102,185],[210,150],[395,430],[530,425]],t);
-        plotPoint.setAttribute("transform","translate("+p.x.toFixed(2)+" "+p.y.toFixed(2)+")");
-      }
       if(graphVisible){
         edges.forEach((edge,i)=>{
           if(edge.particle.getAttribute("opacity")==="0"||!edge.points.length)return;
@@ -443,7 +437,7 @@
     animationFrame=requestAnimationFrame(animate);
   }
   function syncAnimation(){
-    const shouldRun=!prefersReduced.matches&&!document.hidden;
+    const shouldRun=graphVisible&&!prefersReduced.matches&&!document.hidden;
     if(!shouldRun && animationFrame){
       cancelAnimationFrame(animationFrame);
       animationFrame=0;

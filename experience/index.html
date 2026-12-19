@@ -71,42 +71,47 @@
         <button id="journey-launch" class="journey-launch intro-reveal" type="button" aria-haspopup="dialog" aria-controls="journey-dialog"><span class="journey-launch-mark" aria-hidden="true">✳</span><span>Take a guided look / 跟着故事逛一圈</span><span aria-hidden="true">↗</span></button>
         <p class="scroll-hint intro-reveal"><span class="scroll-line" aria-hidden="true"></span><span data-i18n="scroll">SCROLL TO EXPLORE</span></p>
       </div>
-      <div class="hero-art" id="hero-art" aria-hidden="true">
-        <div class="hero-art-label"><span>FIG. 001</span><span>YUE / NOTES</span></div>
+      <div class="hero-art" id="hero-art">
+        <div class="hero-art-label" aria-hidden="true"><span>FIG. 001</span><span>YUE / NOTES</span></div>
         <svg id="hero-orbit" viewBox="0 0 620 660" focusable="false" aria-hidden="true">
           <defs>
-            <radialGradient id="orb-glow"><stop offset="0" stop-color="#e4beaa" stop-opacity=".55"/><stop offset="1" stop-color="#e4beaa" stop-opacity="0"/></radialGradient>
-            <linearGradient id="orb-fill" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0" stop-color="#f4e7d9"/><stop offset=".54" stop-color="#e9d3c1"/><stop offset="1" stop-color="#d9b3a1"/>
-            </linearGradient>
+            <radialGradient id="orb-fill" cx=".32" cy=".22" r=".82">
+              <stop stop-color="#fffcf7"/><stop offset=".7" stop-color="#ebcfb7"/><stop offset="1" stop-color="#c58a68"/>
+            </radialGradient>
+            <ellipse id="rail" rx="254" ry="111" pathLength="100"/>
           </defs>
-          <circle cx="316" cy="317" r="258" fill="url(#orb-glow)"/>
-          <g class="hero-rings" fill="none" stroke="#b6a89a" stroke-width=".9">
-            <circle cx="316" cy="317" r="254" opacity=".46"/>
-            <circle cx="316" cy="317" r="206" opacity=".6"/>
-            <circle cx="316" cy="317" r="155" opacity=".7"/>
-            <circle cx="316" cy="317" r="104" opacity=".8"/>
-            <ellipse cx="316" cy="317" rx="252" ry="106" transform="rotate(-32 316 317)" opacity=".75"/>
-            <ellipse cx="316" cy="317" rx="253" ry="113" transform="rotate(56 316 317)" opacity=".5"/>
+          <g transform="translate(310 330)" fill="none">
+            <g class="layer" stroke="#cebaa5">
+              <circle r="268"/><circle r="245"/><circle r="197"/><circle r="146"/>
+              <path d="M-282 0H282M0-282V282" stroke-dasharray="2 5"/>
+              <g class="hero-rings">
+                <circle r="258" stroke-width="7" stroke-dasharray="1 8.006"/>
+                <circle r="258" stroke="#806555" stroke-width="16" stroke-dasharray="2 133.09"/>
+                <circle r="197" stroke="#b77559" stroke-width="3" stroke-dasharray="118 191.45"/>
+                <circle cx="-197" r="7" fill="#fcf6ed" stroke="#b77559" stroke-width="3"/>
+              </g>
+            </g>
+            <g class="layer tracks" stroke-linecap="round">
+              <g transform="rotate(-32)" stroke="#b05a32">
+                <use href="#rail" opacity=".65" stroke-width="1.5"/>
+                <g class="signal"><use href="#rail" stroke-dasharray="0 91 9 0" stroke-width="3"/><use href="#rail" stroke-width="34" opacity=".14"/><use href="#rail" stroke-width="14"/></g>
+              </g>
+              <g transform="rotate(38)" stroke="#486d8b">
+                <use href="#rail" opacity=".6" stroke-width="1.5"/>
+                <g class="signal reverse"><use href="#rail" stroke-dasharray="8 92" stroke-width="3"/><use href="#rail" stroke-width="30" opacity=".14"/><use href="#rail" stroke-width="13"/></g>
+              </g>
+            </g>
+            <g class="core">
+              <g class="layer hub" stroke="#ac7250">
+                <circle r="95" stroke-dasharray="1 5.22" stroke-width="6"/>
+                <circle r="83" fill="#f7ecdf"/><circle r="74" fill="url(#orb-fill)" stroke="#e2c1a7"/>
+                <circle r="62" stroke="#fffcf7"/>
+                <text x="-3" y="18" stroke="none" fill="#613b2a" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="56">Y.</text>
+              </g>
+            </g>
           </g>
-          <g class="hero-diagrams" fill="none" stroke-width="1.5">
-            <path d="M102 185C210 150 395 430 530 425" stroke="#b77559" stroke-opacity=".82"/>
-            <path d="M148 476C320 514 320 150 503 163" stroke="#708aa2" stroke-opacity=".68"/>
-            <path d="M152 180C230 435 435 195 480 457" stroke="#788d7f" stroke-opacity=".53"/>
-          </g>
-          <circle cx="316" cy="317" r="73" fill="url(#orb-fill)" stroke="#d7b19f" stroke-width="1"/>
-          <circle cx="316" cy="317" r="58" fill="none" stroke="#f8eee4" opacity=".8" stroke-width="1"/>
-          <text x="316" y="328" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="42" fill="#6b483d">Y.</text>
-          <g class="hero-floating">
-            <circle cx="102" cy="185" r="6" fill="#b77559"/><circle cx="530" cy="425" r="6" fill="#b77559"/>
-            <circle cx="148" cy="476" r="5" fill="#708aa2"/><circle cx="503" cy="163" r="5" fill="#708aa2"/>
-            <circle cx="152" cy="180" r="4" fill="#788d7f"/>
-          </g>
-          <g class="hero-plot-point" id="hero-plot-point"><circle r="18" fill="#b77559" opacity=".12"/><circle r="5" fill="#b77559"/></g>
-          <text x="103" y="140" class="orbit-label">BUILD</text><text x="480" y="492" class="orbit-label">VERIFY</text>
-          <text x="398" y="102" class="orbit-label">EXPLORE</text>
         </svg>
-        <div class="hero-art-footer"><span>AN OPEN-ENDED PROCESS</span><span>01 — ∞</span></div>
+        <div class="hero-art-footer"><span aria-hidden="true">01 — ∞</span><button id="orbit-pause" type="button" aria-label="Pause orbits / 暂停轨道" aria-pressed="false">Ⅱ</button></div>
       </div>
     </section>
 

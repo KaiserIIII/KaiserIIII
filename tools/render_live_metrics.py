@@ -175,16 +175,30 @@ def draw_hero():
         label(71, 262, "Engineering tools, knowledge systems and games", 29, INK, 500),
         label(72, 303, "Python    /    FastAPI    /    JavaScript    /    Godot", 21, MUTED),
     ]
-    # A technical monogram drawn from an actual parametric vector construction,
-    # rather than a logo image or a generic third-party GitHub badge.
-    p.append('<g fill="none" stroke-width="1.5">')
-    for radius in (61, 89, 118, 149):
-        p.append(f'<circle cx="1020" cy="171" r="{radius}" stroke="{FAINT}"/>')
-    p.append(f'<path d="M871 171C944 92 1091 250 1169 171" stroke="{ACCENT}" stroke-width="2.5"/>')
-    p.append(f'<path d="M1020 22C1105 115 938 236 1020 320" stroke="{BLUE}" stroke-width="1.5"/>')
+    # The full dial is visible even in static SVG viewers.
+    p.append("""<style>
+    @media (prefers-reduced-motion: no-preference) {
+      .hand {transform-origin:1020px 171px;animation:turn 12s linear infinite}
+      .inner {animation:turn 8s linear infinite reverse}
+      .scale {animation:turn 96s linear infinite reverse}
+      .bridge {transform-origin:1020px 171px;animation:seat 1.3s cubic-bezier(.2,.8,.2,1)}
+    }
+    @keyframes turn {to {transform:rotate(360deg)}}
+    @keyframes seat {from {transform:rotate(-30deg) scale(.72);opacity:.25}}
+    </style>""")
+    p.append(f'<g fill="none" stroke="{FAINT}" stroke-width="1.4">')
+    for radius in (62, 78, 106, 136, 149):
+        p.append(f'<circle cx="1020" cy="171" r="{radius}"/>')
+    p.append(f'<g class="hand scale" stroke="{MUTED}"><circle cx="1020" cy="171" r="144" stroke-width="5" stroke-dasharray="1 6.54"/>'
+             f'<circle cx="1020" cy="171" r="144" stroke-width="10" stroke-dasharray="2 73.4"/></g>')
+    p.append(f'<g class="bridge" stroke="{SAGE}" opacity=".6"><ellipse cx="1020" cy="171" rx="137" ry="53" transform="rotate(-34 1020 171)"/>'
+             f'<ellipse cx="1020" cy="171" rx="137" ry="53" transform="rotate(34 1020 171)"/></g>')
+    for radius, color, kind, start in ((136, ACCENT, "outer", -42), (106, BLUE, "inner", 150)):
+        p.append(f'<g transform="rotate({start} 1020 171)"><g class="hand {kind}" stroke="{color}">')
+        p.append(f'<circle cx="1020" cy="171" r="{radius}" pathLength="100" stroke-width="3" stroke-dasharray="18 82" stroke-dashoffset="{18 if kind=="outer" else 0}"/>')
+        p.append(f'<circle cx="{1020+radius}" cy="171" r="12" fill="{color}" opacity=".16"/>')
+        p.append(f'<circle cx="{1020+radius}" cy="171" r="6.5" fill="{color}" stroke="{CARD}" stroke-width="2"/></g></g>')
     p.append("</g>")
-    for x, y, color in ((871,171,ACCENT),(1020,22,BLUE),(1169,171,ACCENT),(1020,320,BLUE)):
-        p.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{color}"/>')
     p += [
         rect(975, 128, 90, 88, CARD, 18, FAINT, 1.3),
         label(1020, 184, "K", 59, INK, 500, "middle", True),

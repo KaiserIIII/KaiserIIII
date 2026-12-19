@@ -8,6 +8,12 @@ from tools.render_live_metrics import (
 )
 
 class EditorialVisualTests(unittest.TestCase):
+    def test_profile_motion_is_optional_and_reproducible(self):
+        hero = draw_hero()
+        self.assertIn("prefers-reduced-motion: no-preference", hero)
+        self.assertIn("@keyframes", hero)
+        self.assertEqual(hero, (Path(__file__).resolve().parents[1] / "assets/profile-hero.svg").read_text(encoding="utf-8"))
+
     def test_all_standalone_svgs_parse(self):
         fixture = get_snapshot([], now=__import__("datetime").datetime(2026, 11, 23, tzinfo=__import__("datetime").timezone.utc))
         for maker in (draw_hero, draw_capability_map, draw_engineering_loop, draw_evidence_board):

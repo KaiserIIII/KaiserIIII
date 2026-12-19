@@ -27,6 +27,15 @@ async function check(){
     console.log('Fresh-context local navigation:',JSON.stringify(firstLoad));
     await page.locator('.archive-row').first().waitFor({timeout:10000}).catch(error=>{throw new Error('Portfolio boot failed: '+failures.join('; ')+' / '+error.message);});
     assert.equal(await page.locator('.archive-row').count(),12);
+    const orbit = page.locator('#hero-orbit');
+    const running = svg => svg.getAnimations({subtree:true}).filter(a =>
+      a.playState==='running' && a.effect.getTiming().iterations===Infinity).length;
+    assert.ok(await orbit.evaluate(running)>=3, 'Independent dial and light trails');
+    const pause = page.locator('#orbit-pause');
+    await pause.click();
+    assert.equal(await orbit.evaluate(running),0);
+    await pause.click();
+    assert.ok(await orbit.evaluate(running)>=3);
     assert.match(await page.locator('h1').innerText(),/I like making things/);
     const mainSite = page.locator('.hero-buttons a[href="https://kaiseriii.tech/"]');
     assert.equal(await mainSite.count(), 1, 'Main portfolio is linked directly in the introduction');
@@ -397,6 +406,8 @@ async function check(){
     await reduced.goto(ROOT,{waitUntil:'networkidle',timeout:20000});
     const duration=await reduced.locator('.hero-rings').evaluate(x=>parseFloat(getComputedStyle(x).animationDuration));
     assert.ok(duration<0.001,'Reduced-motion CSS should disable orbital rotation');
+    assert.equal(await reduced.locator('#hero-orbit').evaluate(running),0);
+    assert.equal(await reduced.locator('#orbit-pause').isVisible(),false);
     await reduced.locator('[data-lang="zh"]').click();
     assert.equal(await reduced.locator('.archive-row').count(),12);
     await reduced.screenshot({path:path.join(SHOTS,'reduced-motion.png'),animations:'disabled'});
