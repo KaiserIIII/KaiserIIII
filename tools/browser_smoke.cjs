@@ -78,6 +78,8 @@ async function check(){
     await selected.scrollIntoViewIfNeeded();
     await selected.click();
     assert.match(await page.locator('#inspector-title').innerText(),/MigrationWitness/);
+    assert.ok(await page.locator('.inspector-main').evaluate(el=>el.getAnimations().every(a=>
+      a.effect.getKeyframes().every(frame=>Number(frame.opacity??1)===1))), 'Keep project text fully opaque during transitions');
     const from=await selected.getAttribute('transform'),box=await selected.boundingBox();
     assert.ok(box);
     const sx=box.x+box.width/2,sy=box.y+box.height/2;

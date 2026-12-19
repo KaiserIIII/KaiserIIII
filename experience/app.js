@@ -358,7 +358,7 @@
     $("#inspector-tag").textContent=words.tag;
     const title=$("#inspector-title");
     if(title.textContent!==project.name && !prefersReduced.matches)
-      $(".inspector-main").animate?.([{opacity:.45,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:380,easing:"ease-out"});
+      $(".inspector-main").animate?.([{transform:"translateY(12px)"},{transform:"none"}],{duration:380,easing:"cubic-bezier(.22,1,.36,1)"});
     title.textContent=project.name;
     $("#inspector-story").textContent=words.story;
     $("#inspector-focus").textContent=words.focus;
