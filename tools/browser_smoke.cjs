@@ -28,6 +28,10 @@ async function check(){
     await page.locator('.archive-row').first().waitFor({timeout:10000}).catch(error=>{throw new Error('Portfolio boot failed: '+failures.join('; ')+' / '+error.message);});
     assert.equal(await page.locator('.archive-row').count(),12);
     const orbit = page.locator('#hero-orbit');
+    const cards = orbit.locator('use[href^="./cover.svg#"]');
+    assert.equal(await cards.count(), 3);
+    assert.ok(await cards.evaluateAll(parts=>parts.every(el=>el.getBBox().width>150)),
+      'Both blueprints and the crane card must load from the same origin');
     const running = svg => svg.getAnimations({subtree:true}).filter(a =>
       a.playState==='running' && a.effect.getTiming().iterations===Infinity).length;
     assert.ok(await orbit.evaluate(running)>=3, 'Independent dial and light trails');
@@ -36,7 +40,7 @@ async function check(){
     assert.equal(await orbit.evaluate(running),0);
     await pause.click();
     assert.ok(await orbit.evaluate(running)>=3);
-    assert.match(await page.locator('h1').innerText(),/I like making things/);
+    assert.match(await page.locator('h1').innerText(),/Workbench/);
     const mainSite = page.locator('.hero-buttons a[href="https://kaiseriii.tech/"]');
     assert.equal(await mainSite.count(), 1, 'Main portfolio is linked directly in the introduction');
     assert.match(await mainSite.innerText(), /Main site/);
@@ -60,7 +64,7 @@ async function check(){
     await page.locator('#work').screenshot({path:path.join(SHOTS,'selected-work-desktop.png'),animations:'disabled'});
     await page.locator('[data-lang="zh"]').click();
     assert.match(await page.locator('[data-feature-proof="videosave"]').innerText(),/故障注入/);
-    assert.match(await page.locator('h1').innerText(),/喜欢做点东西/);
+    assert.match(await page.locator('h1').innerText(),/造物工作台/);
     assert.match(await mainSite.innerText(), /个人主站/);
     assert.match(await resume.innerText(), /一页简历/);
     assert.deepEqual(await demos.locator('strong').allTextContents(), ['下载 VideoSave', '试玩《卡制工程》', '体验 QLDeviceCheck']);
@@ -334,7 +338,7 @@ async function check(){
     await mobile.locator('#map-filters [data-map-filter="all"]').click();
     assert.equal(await mobile.locator('.mobile-project-entry:visible').count(),12);
     await mobile.locator('[data-lang="zh"]').click();
-    assert.match(await mobile.locator('h1').innerText(),/喜欢做点东西/);
+    assert.match(await mobile.locator('h1').innerText(),/造物工作台/);
     assert.equal(await mobile.locator('.hero-buttons a[href="https://kaiseriii.tech/"]').isVisible(), true);
     assert.equal(await mobile.locator('#proof a.proof-item:visible').count(),3);
     assert.ok(await mobile.locator('#proof a.proof-item').evaluateAll(links=>links.every(a=>a.getBoundingClientRect().right<=innerWidth+1)));

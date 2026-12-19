@@ -84,9 +84,9 @@ window.KAISER_DATA = Object.freeze({
   text: {
     en: {
       shotvideosave:"Desktop console",shotzhixu:"Workflow editor",shotcost:"Estimating workspace",cardScreenshot:"Product screenshot",cardProof:"Evidence",cardScope:"Scope",cardEvidence:"Inspect evidence",cardDiagram:"Conceptual flow",cardSource:"Source",cardStatus11:"Released v1.3.3",flow110:"HTTP Range",flow111:"OPFS",flow112:"SHA-256",cardStatus01:"Playable demo",flow010:"Lobby",flow011:"Match state",flow012:"Workshop",cardStatus02:"Open-source system",flow020:"Ingest",flow021:"Retrieve",flow022:"Cite",cardStatus05:"Open-source toolkit",flow050:"Measure",flow051:"Price",flow052:"Appraise",cardStatus03:"Published desktop build",flow030:"Observe",flow031:"Inspect",flow032:"Report",cardStatus12:"Installable plugin",flow120:"Archive",flow121:"Parse",flow122:"Remember",cardStatus04:"Reproduced failure",flow040:"Migrate",flow041:"Check",flow042:"Compare",releaseTest:"fault-injected test files",releaseReceipt:"version-bound receipts",skip:"Skip to content",navWork:"Work",navMap:"Connections",navAbout:"About",navReach:"Get in touch",search:"Search",menu:"Menu",
-      eyebrow:"YUE YU  /  GITHUB ENGINEERING LAB",
-      heroA:"I like making things.",heroB:"And understanding them.",heroLead:"I'm Yue Yu (于越), an Engineering Management undergraduate at Northeast Forestry University, minoring in Computer Science & Technology.",
-      heroSecond:"Try my Python tools for device testing, a JavaScript download manager and a multiplayer card game built with Godot.",discover:"Try the projects",mainSite:"Main site · kaiseriii.tech",
+      eyebrow:"KAISER  /  SOFTWARE + GAMES",
+      heroA:"Yue Yu’s",heroB:"Workbench.",heroLead:"In CardCraft, you draw a card, give it a skill and play it in a match.",
+      heroSecond:"I study Engineering Management and minor in Computer Science at Northeast Forestry University. I also build tools that resume downloads and retest devices.",discover:"Try the projects",mainSite:"Main site · kaiseriii.tech",
       scroll:"SCROLL TO EXPLORE",edition:"SELECTED WORK · 2026",
       proofKicker:"DOWNLOADS AND DEMOS",proofTitle:"Try my projects.",
       proof1:"Download VideoSave",proof1Description:"Resume a download after a network drop.",proof2:"Play CardCraft",proof2Description:"Build a card and battle the AI in the free solo demo.",proof3:"Try QLDeviceCheck",proof3Description:"Simulate a PLC timeout and retest without hardware.",
@@ -110,9 +110,9 @@ window.KAISER_DATA = Object.freeze({
     },
     zh: {
       shotvideosave:"桌面控制台",shotzhixu:"工作流编辑器",shotcost:"造价工作台",cardScreenshot:"产品实拍",cardProof:"公开证据",cardScope:"适用边界",cardEvidence:"查看证据",cardDiagram:"概念流程",cardSource:"查看源码",cardStatus11:"已发布 v1.3.3",flow110:"分段请求",flow111:"本地检查点",flow112:"完整性校验",cardStatus01:"可玩 Demo",flow010:"房间",flow011:"对局状态",flow012:"创意工坊",cardStatus02:"开源系统",flow020:"导入",flow021:"检索",flow022:"引用",cardStatus05:"开源工具",flow050:"计量",flow051:"组价",flow052:"评价",cardStatus03:"已发布桌面版",flow030:"观测",flow031:"检查",flow032:"报告",cardStatus12:"可安装插件",flow120:"归档",flow121:"解析",flow122:"记忆",cardStatus04:"真实故障复现",flow040:"迁移",flow041:"检查",flow042:"对照",releaseTest:"故障注入测试文件",releaseReceipt:"版本绑定收据",skip:"跳转到正文",navWork:"作品",navMap:"关系图",navAbout:"关于",navReach:"联系我",search:"搜索",menu:"菜单",
-      eyebrow:"于越  /  GITHUB 工程实验室",
-      heroA:"喜欢做点东西。",heroB:"也想弄清它们。",heroLead:"我是于越，东北林业大学工程管理本科生，辅修计算机科学与技术。",
-      heroSecond:"我用 Python 做设备验收工具，用 JavaScript 写下载管理器，也用 Godot 开发 Steam 联机卡牌游戏。",
+      eyebrow:"KAISER  /  软件与游戏",
+      heroA:"于越的",heroB:"造物工作台。",heroLead:"在《卡制工程》里，你可以亲手画一张牌，配上技能，再带它上场。",
+      heroSecond:"我在东北林业大学读工程管理，辅修计算机。我也给下载器做断点续传，给设备验收工具做故障复测。",
       discover:"下载与试玩",mainSite:"个人主站 · kaiseriii.tech",
       scroll:"继续向下探索",edition:"精选作品 · 2026",
       proofKicker:"下载与演示",proofTitle:"动手试试。",

@@ -1,10 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="344" viewBox="0 0 1200 344" role="img" aria-label="Yue Yu. Engineering management and computer science."><rect x="0" y="0" width="1200" height="344" rx="20" fill="#F8F5EF" stroke="none" stroke-width="0"/><rect x="44" y="43" width="5" height="257" rx="2" fill="#C67858" stroke="none" stroke-width="0"/><text x="71" y="65" font-size="19" font-weight="650" fill="#667D70" font-family="Segoe UI,Arial,sans-serif">K A I S E R    /    SOFTWARE PORTFOLIO</text><text x="68" y="153" font-size="84" font-weight="500" fill="#342F2B" font-family="Georgia,Times New Roman,serif">Yue Yu</text><text x="353" y="150" font-size="53" font-weight="500" fill="#342F2B" font-family="Segoe UI,Arial,sans-serif">于越</text><text x="71" y="199" font-size="22" font-weight="500" fill="#736B63" font-family="Segoe UI,Arial,sans-serif">Engineering Management × Computer Science  ·  NEFU</text><path d="M71 219L680 219" fill="none" stroke="#E5DBCD" stroke-width="1"/><text x="71" y="262" font-size="29" font-weight="500" fill="#342F2B" font-family="Segoe UI,Arial,sans-serif">Engineering tools, knowledge systems and games</text><text x="72" y="303" font-size="21" font-weight="400" fill="#736B63" font-family="Segoe UI,Arial,sans-serif">Python    /    FastAPI    /    JavaScript    /    Godot</text><style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Yue Yu · 于越 | Kaiser’s workbench, software and games"><rect x="0" y="0" width="1200" height="400" rx="20" fill="#F4F7FF" stroke="none" stroke-width="0"/><rect x="0" y="0" width="1200" height="400" rx="20" fill="#243FDB" stroke="none" stroke-width="0"/><rect x="14" y="14" width="7" height="372" rx="3" fill="#E74B26" stroke="none" stroke-width="0"/><style>
     @media (prefers-reduced-motion: no-preference) {
-      .hand {transform-origin:1020px 171px;animation:turn 12s linear infinite}
-      .inner {animation:turn 8s linear infinite reverse}
-      .scale {animation:turn 96s linear infinite reverse}
-      .bridge {transform-origin:1020px 171px;animation:seat 1.3s cubic-bezier(.2,.8,.2,1)}
+      .hand {transform-origin:955px 200px;animation:turn 8s linear infinite}
+      .blue {animation-direction:reverse}
+      .dial {transform-origin:955px 200px;animation:tick 8s linear infinite}
+      .cards {transform-origin:955px 200px;animation:lift 8s ease-in-out infinite}
+      #range,#test {transform-origin:260px 345px;animation:fan 8s ease-in-out infinite}
+      #test {animation-name:right}
     }
     @keyframes turn {to {transform:rotate(360deg)}}
-    @keyframes seat {from {transform:rotate(-30deg) scale(.72);opacity:.25}}
-    </style><g fill="none" stroke="#E5DBCD" stroke-width="1.4"><circle cx="1020" cy="171" r="62"/><circle cx="1020" cy="171" r="78"/><circle cx="1020" cy="171" r="106"/><circle cx="1020" cy="171" r="136"/><circle cx="1020" cy="171" r="149"/><g class="hand scale" stroke="#736B63"><circle cx="1020" cy="171" r="144" stroke-width="5" stroke-dasharray="1 6.54"/><circle cx="1020" cy="171" r="144" stroke-width="10" stroke-dasharray="2 73.4"/></g><g class="bridge" stroke="#667D70" opacity=".6"><ellipse cx="1020" cy="171" rx="137" ry="53" transform="rotate(-34 1020 171)"/><ellipse cx="1020" cy="171" rx="137" ry="53" transform="rotate(34 1020 171)"/></g><g transform="rotate(-42 1020 171)"><g class="hand outer" stroke="#C67858"><circle cx="1020" cy="171" r="136" pathLength="100" stroke-width="3" stroke-dasharray="18 82" stroke-dashoffset="18"/><circle cx="1156" cy="171" r="12" fill="#C67858" opacity=".16"/><circle cx="1156" cy="171" r="6.5" fill="#C67858" stroke="#FFFCF7" stroke-width="2"/></g></g><g transform="rotate(150 1020 171)"><g class="hand inner" stroke="#697F98"><circle cx="1020" cy="171" r="106" pathLength="100" stroke-width="3" stroke-dasharray="18 82" stroke-dashoffset="0"/><circle cx="1126" cy="171" r="12" fill="#697F98" opacity=".16"/><circle cx="1126" cy="171" r="6.5" fill="#697F98" stroke="#FFFCF7" stroke-width="2"/></g></g></g><rect x="975" y="128" width="90" height="88" rx="18" fill="#FFFCF7" stroke="#E5DBCD" stroke-width="1.3"/><text x="1020" y="184" font-size="59" font-weight="500" fill="#342F2B" font-family="Georgia,Times New Roman,serif" text-anchor="middle">K</text><text x="1020" y="336" font-size="12" font-weight="600" fill="#736B63" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">DESIGNED IN CODE</text></svg>
+    @keyframes tick {to {transform:rotate(30deg)}}
+    @keyframes fan {0%,100% {rotate:0deg} 45%,58% {rotate:-9deg}}
+    @keyframes right {0%,100% {rotate:0deg} 45%,58% {rotate:9deg}}
+    @keyframes lift {0%,100% {transform:translateY(3px) rotate(-1.5deg)} 50% {transform:translateY(-4px) rotate(1.5deg)}}
+    </style>
+    <defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r=".95" fill="#506CED"/></pattern></defs>
+    <rect x="722" y="13" width="465" height="375" fill="url(#dots)"/>
+    <path d="M30 44V355" stroke="#90AFFB" stroke-width="5" stroke-dasharray="1 6"/>
+    <path d="M30 44V355" stroke="#FFEB64" stroke-width="13" stroke-dasharray="1 34"/>
+    <path d="M78 45l9 13-9 13-9-13Z" fill="#FFEB64"/><text x="102" y="65" font-size="21" font-weight="650" fill="#FFEB64" font-family="Segoe UI,Arial,sans-serif">K A I S E R   /   造物工作台</text><text x="65" y="189" font-size="114" font-weight="500" fill="#FFFFFF" font-family="Georgia,Times New Roman,serif">Yue Yu</text><text x="461" y="183" font-size="66" font-weight="500" fill="#FFEB64" font-family="Segoe UI,Arial,sans-serif">于越</text><text x="72" y="243" font-size="23" font-weight="500" fill="#F4F7FF" font-family="Segoe UI,Arial,sans-serif">Engineering Management × Computer Science  ·  NEFU</text><path d="M72 267L665 267" fill="none" stroke="#C9D6F4" stroke-width="1"/><text x="72" y="312" font-size="30" font-weight="550" fill="#FFFFFF" font-family="Georgia,Times New Roman,serif">VideoSave   /   CardCraft   /   QLDeviceCheck</text><text x="73" y="353" font-size="22" font-weight="500" fill="#F4F7FF" font-family="Segoe UI,Arial,sans-serif">Python    ·    FastAPI    ·    JavaScript    ·    Godot</text><g fill="none" stroke="#C9D6F4" stroke-width="1.5"><circle cx="955" cy="200" r="181"/><g class="dial" stroke="#93B4FF"><circle cx="955" cy="200" r="174" pathLength="120" stroke-width="5" stroke-dasharray=".1 .9"/><circle cx="955" cy="200" r="174" pathLength="12" stroke-width="12" stroke-dasharray=".02 .98"/></g><g transform="rotate(-24 955 200) translate(955 200) scale(1.25 .79) translate(-955 -200)" stroke="#FF9965"><circle cx="955" cy="200" r="174" opacity=".75"/><g transform="rotate(0 955 200)"><g class="hand copper"><circle cx="955" cy="200" r="174" pathLength="100" stroke-width="3" stroke-dasharray="11 89" stroke-dashoffset="11"/><circle cx="1129" cy="200" r="6" fill="#FF9965" stroke="#FFFFFF"/></g></g></g><g transform="rotate(24 955 200) translate(955 200) scale(1.25 .79) translate(-955 -200)" stroke="#64F9DE"><circle cx="955" cy="200" r="174" opacity=".75"/><g transform="rotate(180 955 200)"><g class="hand blue"><circle cx="955" cy="200" r="174" pathLength="100" stroke-width="3" stroke-dasharray="11 89" stroke-dashoffset="0"/><circle cx="1129" cy="200" r="6" fill="#64F9DE" stroke="#FFFFFF"/></g></g></g></g><g class="cards"><g transform="translate(773 18) scale(.7)">
+<defs>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" fill="none" stroke="#cce4f1" opacity=".34"/></pattern>
+<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#513222" opacity=".5"/></pattern>
+<g id="rank" fill="#E83718"><text x="159" y="122" font-size="31" font-family="Georgia,serif">K</text><path d="M170 127l8 11-8 11-8-11Z"/></g>
+</defs>
+<g id="range"><g transform="rotate(-18 227 320)">
+<rect x="78" y="94" width="228" height="329" rx="12" fill="#092070"/>
+<rect x="87" y="103" width="210" height="311" rx="7" fill="url(#grid)" stroke="#C4D9FF"/>
+<g stroke="#eceddb" fill="none"><path d="M102 152H250M102 157V147M102 206H230M102 201V211M99 367h79m-77-8v16M103 225v119" stroke-width="1.4"/>
+<path d="M104 178h119" stroke-width="23" stroke-dasharray="13 4" stroke="#FFEB64"/><circle cx="154" cy="284" r="43"/><circle cx="154" cy="284" r="31" stroke-dasharray="2 3"/></g>
+<text x="100" y="133" font-family="monospace" fill="#fff3d9" font-size="14">01 / RANGE</text></g></g>
+<g id="test"><g transform="rotate(17 290 319)">
+<rect x="226" y="94" width="216" height="331" rx="12" fill="#008D86"/>
+<rect x="235" y="103" width="198" height="313" rx="7" fill="url(#grid)" stroke="#B6FFF3"/>
+<path d="M272 195h118v-28h14v28h17M308 258h72l7-13 5 24 8-59 9 48h14M314 348h104m0 7H314m104 7H314" fill="none" stroke="#FFEB64" stroke-width="2"/>
+<text x="327" y="133" font-family="monospace" fill="#ffefca" font-size="14">02 / TEST</text><circle cx="404" cy="391" r="7" fill="#FFEB64"/></g></g>
+<g id="crane" transform="rotate(-5 260 260)">
+<rect x="141" y="84" width="247" height="369" rx="17" fill="#361805" opacity=".23"/>
+<rect x="138" y="74" width="244" height="368" rx="15" fill="#FFFAE8" stroke="#13224B" stroke-width="2"/>
+<rect x="148" y="84" width="224" height="348" rx="9" fill="none" stroke="#BDB581"/>
+<use href="#rank"/><use href="#rank" transform="rotate(180 260 258)"/>
+<g fill="none" stroke="#E9A132"><path d="M187 96h146M187 420h146M260 107v228M157 235h206" stroke-dasharray="3 4"/><circle cx="260" cy="225" r="86"/><circle cx="260" cy="225" r="79" stroke-dasharray="1 6" stroke-width="6"/></g>
+<circle cx="265" cy="222" r="56" fill="#FFDA4D"/>
+<path fill="#EF3B14" d="M260 107l4 11 12 4-12 3-4 12-4-12-12-3 12-4Z"/>
+<g id="paper-crane" stroke="#221D44" stroke-linejoin="round" stroke-width="1.6">
+<path fill="#FF4B0A" d="M244 264L201 158l83 85 9 20Z"/>
+<path fill="#BF300E" d="M201 158l63 92-20 14Z"/>
+<path fill="#FF6820" d="M268 273l60-73 30 24-28-9-40 71Z"/>
+<path fill="#9B210F" d="M328 200l30 24-28-9Z"/>
+<path fill="#FFAD36" d="M252 287l-93-61 115 27 15 31Z"/>
+<path fill="#F7481B" d="M159 226l100 39-7 22Z"/>
+<path fill="#FF7331" d="M219 244l97-91-32 119-32 15Z"/>
+<path fill="#FFF4B5" d="M219 244l97-91-74 98Z"/>
+<path fill="#E83108" d="M242 251l74-98-64 134Z"/>
+<path fill="url(#hatch)" d="M252 287l64-134-32 119Z"/>
+</g>
+<g transform="translate(176 330) scale(.79)" stroke="#111F45" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M1 31Q5 0 45-6L14 57M21 33Q110-30 75-4Q59 12 30 28Q72 62 102 58M53 35Q68 16 79 24Q51 55 54 41Q56 31 75 24L68 40Q67 51 96 23L87 40Q91 49 124 18Q100 27 113 34T100 44L129 36Q151 28 142 24T125 39Q136 52 162 23L154 40Q171 16 177 25T205 14M102 9l-3 3M36 65Q119 46 203 48"/>
+</g></g></g></g></svg>

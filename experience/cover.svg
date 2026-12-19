@@ -1,17 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Yue Yu personal portfolio, warm editorial typography with generative engineering lines">
-<defs><linearGradient id="paper" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f7f4ed"/><stop offset="1" stop-color="#eae0d4"/></linearGradient><radialGradient id="warm"><stop stop-color="#dfbca5" stop-opacity=".55"/><stop offset="1" stop-color="#dfbca5" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="630" rx="20" fill="url(#paper)"/><rect x="36" y="36" width="1128" height="558" rx="13" fill="none" stroke="#d5cabe"/>
-<text x="84" y="99" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" font-weight="700" fill="#b77559">YUE YU  /  于越  /  ENGINEERING NOTEBOOK</text>
-<text x="84" y="235" font-family="Georgia,Times New Roman,serif" font-size="83" fill="#302d29">I like making things.</text>
-<text x="84" y="333" font-family="Georgia,Times New Roman,serif" font-size="78" font-style="italic" fill="#b77559">And understanding them.</text>
-<path d="M84 380H703" stroke="#cdbfae" stroke-width="2"/>
-<text x="84" y="431" font-family="Arial,sans-serif" font-size="24" fill="#675e55">Software  /  Games  /  Engineering  /  Experiments</text>
-<text x="85" y="540" font-family="Arial,sans-serif" font-size="16" fill="#88796c">Northeast Forestry University · Engineering Management × Computer Science</text>
-<circle cx="1020" cy="308" r="239" fill="url(#warm)"/>
-<g fill="none" stroke="#b6a89a" stroke-width="1.5" opacity=".7"><circle cx="1018" cy="310" r="200"/><circle cx="1018" cy="310" r="157"/><circle cx="1018" cy="310" r="112"/><ellipse cx="1018" cy="310" rx="216" ry="90" transform="rotate(-32 1018 310)"/></g>
-<circle cx="1018" cy="310" r="63" fill="#ead5c3" stroke="#d4b5a3"/>
-<path d="M833 205C907 162 1117 398 1180 350" stroke="#b77559" stroke-width="3" fill="none"/>
-<path d="M854 418C974 470 1060 156 1160 203" stroke="#708aa2" stroke-width="2.5" fill="none"/>
-<text x="1018" y="326" font-family="Georgia,Times New Roman,serif" font-style="italic" text-anchor="middle" font-size="59" fill="#715144">Y.</text>
-<circle cx="833" cy="205" r="7" fill="#b77559"/><circle cx="854" cy="418" r="6" fill="#708aa2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" aria-label="Kaiser’s workbench" role="img">
+<defs>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" fill="none" stroke="#cce4f1" opacity=".34"/></pattern>
+<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#513222" opacity=".5"/></pattern>
+<g id="rank" fill="#E83718"><text x="159" y="122" font-size="31" font-family="Georgia,serif">K</text><path d="M170 127l8 11-8 11-8-11Z"/></g>
+</defs>
+<g id="range"><g transform="rotate(-18 227 320)">
+<rect x="78" y="94" width="228" height="329" rx="12" fill="#092070"/>
+<rect x="87" y="103" width="210" height="311" rx="7" fill="url(#grid)" stroke="#C4D9FF"/>
+<g stroke="#eceddb" fill="none"><path d="M102 152H250M102 157V147M102 206H230M102 201V211M99 367h79m-77-8v16M103 225v119" stroke-width="1.4"/>
+<path d="M104 178h119" stroke-width="23" stroke-dasharray="13 4" stroke="#FFEB64"/><circle cx="154" cy="284" r="43"/><circle cx="154" cy="284" r="31" stroke-dasharray="2 3"/></g>
+<text x="100" y="133" font-family="monospace" fill="#fff3d9" font-size="14">01 / RANGE</text></g></g>
+<g id="test"><g transform="rotate(17 290 319)">
+<rect x="226" y="94" width="216" height="331" rx="12" fill="#008D86"/>
+<rect x="235" y="103" width="198" height="313" rx="7" fill="url(#grid)" stroke="#B6FFF3"/>
+<path d="M272 195h118v-28h14v28h17M308 258h72l7-13 5 24 8-59 9 48h14M314 348h104m0 7H314m104 7H314" fill="none" stroke="#FFEB64" stroke-width="2"/>
+<text x="327" y="133" font-family="monospace" fill="#ffefca" font-size="14">02 / TEST</text><circle cx="404" cy="391" r="7" fill="#FFEB64"/></g></g>
+<g id="crane" transform="rotate(-5 260 260)">
+<rect x="141" y="84" width="247" height="369" rx="17" fill="#361805" opacity=".23"/>
+<rect x="138" y="74" width="244" height="368" rx="15" fill="#FFFAE8" stroke="#13224B" stroke-width="2"/>
+<rect x="148" y="84" width="224" height="348" rx="9" fill="none" stroke="#BDB581"/>
+<use href="#rank"/><use href="#rank" transform="rotate(180 260 258)"/>
+<g fill="none" stroke="#E9A132"><path d="M187 96h146M187 420h146M260 107v228M157 235h206" stroke-dasharray="3 4"/><circle cx="260" cy="225" r="86"/><circle cx="260" cy="225" r="79" stroke-dasharray="1 6" stroke-width="6"/></g>
+<circle cx="265" cy="222" r="56" fill="#FFDA4D"/>
+<path fill="#EF3B14" d="M260 107l4 11 12 4-12 3-4 12-4-12-12-3 12-4Z"/>
+<g id="paper-crane" stroke="#221D44" stroke-linejoin="round" stroke-width="1.6">
+<path fill="#FF4B0A" d="M244 264L201 158l83 85 9 20Z"/>
+<path fill="#BF300E" d="M201 158l63 92-20 14Z"/>
+<path fill="#FF6820" d="M268 273l60-73 30 24-28-9-40 71Z"/>
+<path fill="#9B210F" d="M328 200l30 24-28-9Z"/>
+<path fill="#FFAD36" d="M252 287l-93-61 115 27 15 31Z"/>
+<path fill="#F7481B" d="M159 226l100 39-7 22Z"/>
+<path fill="#FF7331" d="M219 244l97-91-32 119-32 15Z"/>
+<path fill="#FFF4B5" d="M219 244l97-91-74 98Z"/>
+<path fill="#E83108" d="M242 251l74-98-64 134Z"/>
+<path fill="url(#hatch)" d="M252 287l64-134-32 119Z"/>
+</g>
+<g transform="translate(176 330) scale(.79)" stroke="#111F45" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M1 31Q5 0 45-6L14 57M21 33Q110-30 75-4Q59 12 30 28Q72 62 102 58M53 35Q68 16 79 24Q51 55 54 41Q56 31 75 24L68 40Q67 51 96 23L87 40Q91 49 124 18Q100 27 113 34T100 44L129 36Q151 28 142 24T125 39Q136 52 162 23L154 40Q171 16 177 25T205 14M102 9l-3 3M36 65Q119 46 203 48"/>
+</g></g></svg>

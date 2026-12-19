@@ -12,6 +12,8 @@ class EditorialVisualTests(unittest.TestCase):
         hero = draw_hero()
         self.assertIn("prefers-reduced-motion: no-preference", hero)
         self.assertIn("@keyframes", hero)
+        self.assertIn("#243FDB", hero)
+        self.assertIn("#FFEB64", hero)
         self.assertEqual(hero, (Path(__file__).resolve().parents[1] / "assets/profile-hero.svg").read_text(encoding="utf-8"))
 
     def test_all_standalone_svgs_parse(self):
@@ -66,15 +68,17 @@ class EditorialVisualTests(unittest.TestCase):
             self.assertIn(path,html)
             self.assertIn(path,readme)
         self.assertIn("assets/profile-hero.svg",readme)
-        self.assertNotIn("portrait-motion.gif",readme)
+        self.assertIn("prefers-reduced-motion: no-preference",readme)
+        self.assertIn("assets/workbench.gif",readme)
+        self.assertIn("paper-crane",draw_hero())
         for name in ("VideoSave","LangBot Pipeline"):
             self.assertIn(name,draw_capability_map())
             self.assertIn(name,draw_evidence_board())
 
     def test_profile_is_source_generated(self):
         for image in (draw_hero(), draw_capability_map(), draw_engineering_loop()):
-            self.assertIn("#F8F5EF", image)
-            self.assertIn("#C67858", image)
+            self.assertIn("#F4F7FF", image)
+            self.assertIn("#E74B26", image)
 
 if __name__ == "__main__":
     unittest.main()

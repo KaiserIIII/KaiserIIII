@@ -6,15 +6,15 @@ Aspirational world-class bar, not a certification or self-assigned score. Commun
 
 | Token | Value | Purpose |
 | --- | --- | --- |
-| paper | `#F8F5EF` | background |
-| card | `#FFFCF7` | surface |
-| ink | `#342F2B` | primary text |
-| muted | `#736B63` | secondary text |
-| line | `#E5DBCD` | separation, not text |
-| terra | `#C67858` | product and emphasis |
-| sage | `#667D70` | systems |
-| blue | `#697F98` | research and protocol |
-| violet | `#8A748A` | secondary research graphics |
+| paper | `#F4F7FF` | background |
+| card | `#FFFFFF` | surface |
+| ink | `#111F45` | primary text |
+| muted | `#465472` | secondary text |
+| line | `#C9D6F4` | separation, not text |
+| terra | `#E74B26` | product and emphasis |
+| sage | `#007B70` | systems |
+| blue | `#243FDB` | research and protocol |
+| violet | `#7853BA` | secondary research graphics |
 
 Georgia/platform serif for editorial headings; platform sans for text; monospace for technical metadata. No remote fonts. Cards share a 16px radius, 24px desktop padding, 18px mobile padding, 20px grid gap and a quiet border. Color supports classification but never replaces text labels. Avoid unrelated gradients, simulated skill bars and decorative badges. Motion must serve orientation or explanation and respect reduced-motion. Static README cover; interactive motion on Pages.
 

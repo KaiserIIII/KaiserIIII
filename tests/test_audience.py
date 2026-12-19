@@ -19,7 +19,9 @@ class PortfolioContentTests(unittest.TestCase):
     def test_personal_not_recruiter_only(self):
         self.assertNotIn("For recruiters / HR",HTML+DATA)
         self.assertNotIn("Graduate admissions",HTML+DATA)
-        self.assertIn("And understanding them.",HTML)
+        self.assertIn("Workbench",HTML)
+        self.assertIn("造物工作台",DATA)
+        self.assertIn("CardCraft",DATA)
     def test_safe_text_rendering(self):
         self.assertNotIn(".innerHTML =",APP)
         self.assertNotIn("eval(",APP)

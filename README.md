@@ -1,4 +1,4 @@
-<a href="https://kaiseriii.tech/"><img src="./assets/profile-hero.svg" width="100%" alt="于越 · Yue Yu — 工程工具、知识系统与联机游戏 · Open my main site at kaiseriii.tech"></a>
+<a href="https://kaiseriii.tech/"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./assets/workbench.gif"><img src="./assets/profile-hero.svg" width="100%" alt="于越 · Yue Yu — 工程工具、知识系统与联机游戏 · Open my main site at kaiseriii.tech"></picture></a>
 
 **[个人主站 · kaiseriii.tech](https://kaiseriii.tech/)**　·　[一页简历 / Résumé](https://kaiseriii.tech/resume/)　·　[联系我 / Email](mailto:hello@kaiseriii.me)　·　[GitHub 实验室 / Lab](https://kaiseriiii.github.io/KaiserIIII/)
 

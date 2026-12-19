@@ -120,16 +120,16 @@ def fetch_public_repositories(owner: str = OWNER) -> list[dict]:
     return result
 
 
-# Warm editorial design system: deterministic SVG, no remote assets and no JS.
-PAPER = "#F8F5EF"
-CARD = "#FFFCF7"
-INK = "#342F2B"
-MUTED = "#736B63"
-FAINT = "#E5DBCD"
-ACCENT = "#C67858"
-SAGE = "#667D70"
-BLUE = "#697F98"
-PLUM = "#8A748A"
+# Workbench design system: deterministic SVG, no remote assets and no JS.
+PAPER = "#F4F7FF"
+CARD = "#FFFFFF"
+INK = "#111F45"
+MUTED = "#465472"
+FAINT = "#C9D6F4"
+ACCENT = "#E74B26"
+SAGE = "#007B70"
+BLUE = "#243FDB"
+PLUM = "#7853BA"
 PALETTE = [ACCENT, SAGE, BLUE, PLUM, "#B4996F", "#8D938D"]
 
 
@@ -164,46 +164,52 @@ def valid_svg(parts):
 
 
 def draw_hero():
-    p = [svg_open(1200, 344, "Yue Yu. Engineering management and computer science.")]
-    p += [
-        rect(44, 43, 5, 257, ACCENT, 2),
-        label(71, 65, "K A I S E R    /    SOFTWARE PORTFOLIO", 19, SAGE, 650),
-        label(68, 153, "Yue Yu", 84, INK, 500, serif=True),
-        label(353, 150, "于越", 53, INK, 500),
-        label(71, 199, "Engineering Management × Computer Science  ·  NEFU", 22, MUTED, 500),
-        line(71, 219, 680, 219),
-        label(71, 262, "Engineering tools, knowledge systems and games", 29, INK, 500),
-        label(72, 303, "Python    /    FastAPI    /    JavaScript    /    Godot", 21, MUTED),
-    ]
-    # The full dial is visible even in static SVG viewers.
+    """Use the same three project cards as the Pages workbench."""
+    deck = (Path(__file__).resolve().parents[1] / "experience/cover.svg").read_text(encoding="utf-8")
+    drawing = deck.split(">", 1)[1].rsplit("</svg>", 1)[0]
+    p = [svg_open(1200, 400, "Yue Yu · 于越 | Kaiser’s workbench, software and games")]
+    p.append(rect(0, 0, 1200, 400, BLUE, 20))
+    p.append(rect(14, 14, 7, 372, ACCENT, 3))
     p.append("""<style>
     @media (prefers-reduced-motion: no-preference) {
-      .hand {transform-origin:1020px 171px;animation:turn 12s linear infinite}
-      .inner {animation:turn 8s linear infinite reverse}
-      .scale {animation:turn 96s linear infinite reverse}
-      .bridge {transform-origin:1020px 171px;animation:seat 1.3s cubic-bezier(.2,.8,.2,1)}
+      .hand {transform-origin:955px 200px;animation:turn 8s linear infinite}
+      .blue {animation-direction:reverse}
+      .dial {transform-origin:955px 200px;animation:tick 8s linear infinite}
+      .cards {transform-origin:955px 200px;animation:lift 8s ease-in-out infinite}
+      #range,#test {transform-origin:260px 345px;animation:fan 8s ease-in-out infinite}
+      #test {animation-name:right}
     }
     @keyframes turn {to {transform:rotate(360deg)}}
-    @keyframes seat {from {transform:rotate(-30deg) scale(.72);opacity:.25}}
-    </style>""")
-    p.append(f'<g fill="none" stroke="{FAINT}" stroke-width="1.4">')
-    for radius in (62, 78, 106, 136, 149):
-        p.append(f'<circle cx="1020" cy="171" r="{radius}"/>')
-    p.append(f'<g class="hand scale" stroke="{MUTED}"><circle cx="1020" cy="171" r="144" stroke-width="5" stroke-dasharray="1 6.54"/>'
-             f'<circle cx="1020" cy="171" r="144" stroke-width="10" stroke-dasharray="2 73.4"/></g>')
-    p.append(f'<g class="bridge" stroke="{SAGE}" opacity=".6"><ellipse cx="1020" cy="171" rx="137" ry="53" transform="rotate(-34 1020 171)"/>'
-             f'<ellipse cx="1020" cy="171" rx="137" ry="53" transform="rotate(34 1020 171)"/></g>')
-    for radius, color, kind, start in ((136, ACCENT, "outer", -42), (106, BLUE, "inner", 150)):
-        p.append(f'<g transform="rotate({start} 1020 171)"><g class="hand {kind}" stroke="{color}">')
-        p.append(f'<circle cx="1020" cy="171" r="{radius}" pathLength="100" stroke-width="3" stroke-dasharray="18 82" stroke-dashoffset="{18 if kind=="outer" else 0}"/>')
-        p.append(f'<circle cx="{1020+radius}" cy="171" r="12" fill="{color}" opacity=".16"/>')
-        p.append(f'<circle cx="{1020+radius}" cy="171" r="6.5" fill="{color}" stroke="{CARD}" stroke-width="2"/></g></g>')
-    p.append("</g>")
+    @keyframes tick {to {transform:rotate(30deg)}}
+    @keyframes fan {0%,100% {rotate:0deg} 45%,58% {rotate:-9deg}}
+    @keyframes right {0%,100% {rotate:0deg} 45%,58% {rotate:9deg}}
+    @keyframes lift {0%,100% {transform:translateY(3px) rotate(-1.5deg)} 50% {transform:translateY(-4px) rotate(1.5deg)}}
+    </style>
+    <defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r=".95" fill="#506CED"/></pattern></defs>
+    <rect x="722" y="13" width="465" height="375" fill="url(#dots)"/>
+    <path d="M30 44V355" stroke="#90AFFB" stroke-width="5" stroke-dasharray="1 6"/>
+    <path d="M30 44V355" stroke="#FFEB64" stroke-width="13" stroke-dasharray="1 34"/>
+    <path d="M78 45l9 13-9 13-9-13Z" fill="#FFEB64"/>""")
     p += [
-        rect(975, 128, 90, 88, CARD, 18, FAINT, 1.3),
-        label(1020, 184, "K", 59, INK, 500, "middle", True),
-        label(1020, 336, "DESIGNED IN CODE", 12, MUTED, 600, "middle"),
+        label(102, 65, "K A I S E R   /   造物工作台", 21, "#FFEB64", 650),
+        label(65, 189, "Yue Yu", 114, "#FFFFFF", 500, serif=True),
+        label(461, 183, "于越", 66, "#FFEB64", 500),
+        label(72, 243, "Engineering Management × Computer Science  ·  NEFU", 23, PAPER, 500),
+        line(72, 267, 665, 267),
+        label(72, 312, "VideoSave   /   CardCraft   /   QLDeviceCheck", 30, CARD, 550, serif=True),
+        label(73, 353, "Python    ·    FastAPI    ·    JavaScript    ·    Godot", 22, PAPER, 500)
     ]
+    p.append(f'<g fill="none" stroke="{FAINT}" stroke-width="1.5"><circle cx="955" cy="200" r="181"/>')
+    p.append(f'<g class="dial" stroke="#93B4FF"><circle cx="955" cy="200" r="174" pathLength="120" stroke-width="5" stroke-dasharray=".1 .9"/>'
+             f'<circle cx="955" cy="200" r="174" pathLength="12" stroke-width="12" stroke-dasharray=".02 .98"/></g>')
+    for angle, color, kind in ((-24, "#FF9965", "copper"), (24, "#64F9DE", "blue")):
+        p.append(f'<g transform="rotate({angle} 955 200) translate(955 200) scale(1.25 .79) translate(-955 -200)" stroke="{color}">')
+        p.append('<circle cx="955" cy="200" r="174" opacity=".75"/>')
+        p.append(f'<g transform="rotate({180 if kind=="blue" else 0} 955 200)"><g class="hand {kind}">')
+        p.append(f'<circle cx="955" cy="200" r="174" pathLength="100" stroke-width="3" stroke-dasharray="11 89" stroke-dashoffset="{11 if kind=="copper" else 0}"/>')
+        p.append(f'<circle cx="1129" cy="200" r="6" fill="{color}" stroke="{CARD}"/></g></g></g>')
+    p.append('</g><g class="cards"><g transform="translate(773 18) scale(.7)">'+drawing+'</g></g>')
     return valid_svg(p)
 
 
