@@ -31,6 +31,8 @@ async function check(){
     const mainSite = page.locator('.hero-buttons a[href="https://kaiseriii.tech/"]');
     assert.equal(await mainSite.count(), 1, 'Main portfolio is linked directly in the introduction');
     assert.match(await mainSite.innerText(), /Main site/);
+    const resume = page.locator('.footer-actions a[href="https://kaiseriii.tech/resume/"]');
+    assert.match(await resume.innerText(), /résumé/i);
     const demos = page.locator('#proof a.proof-item');
     assert.deepEqual(await demos.evaluateAll(links=>links.map(a=>a.href)), [
       'https://github.com/KaiserIIII/videosave/releases/latest',
@@ -51,6 +53,7 @@ async function check(){
     assert.match(await page.locator('[data-feature-proof="videosave"]').innerText(),/故障注入/);
     assert.match(await page.locator('h1').innerText(),/喜欢做点东西/);
     assert.match(await mainSite.innerText(), /个人主站/);
+    assert.match(await resume.innerText(), /一页简历/);
     assert.deepEqual(await demos.locator('strong').allTextContents(), ['下载 VideoSave', '试玩《卡制工程》', '体验 QLDeviceCheck']);
     assert.match(await page.locator('[data-feature-proof="videosave"]').innerText(),/4\.27 GiB/);
     assert.match(await page.locator('#inspector-focus').innerText(),/后端|数据隔离/);

@@ -31,6 +31,11 @@ class ExperienceTests(unittest.TestCase):
         for a in self.parser.links:
             if a.get("href","").startswith("#"):self.assertIn(a["href"][1:],self.parser.ids)
             if a.get("target")=="_blank":self.assertIn("noopener",a.get("rel",""))
+    def test_resume_links_share_the_main_site(self):
+        resume = "https://kaiseriii.tech/resume/"
+        intro = (ROOT / "README.md").read_text(encoding="utf-8").split("## ", 1)[0]
+        self.assertIn(f"]({resume})", intro)
+        self.assertEqual(sum(a.get("href") == resume for a in self.parser.links), 1)
     def test_actual_interactions(self):
         for name in ("setPointerCapture","getScreenCTM","requestAnimationFrame","showModal","setLanguage","renderArchive","renderCommandResults","setMapFilter","IntersectionObserver"):
             self.assertIn(name,JS)

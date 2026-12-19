@@ -1,6 +1,6 @@
 <a href="https://kaiseriii.tech/"><img src="./assets/profile-hero.svg" width="100%" alt="于越 · Yue Yu — 工程工具、知识系统与联机游戏 · Open my main site at kaiseriii.tech"></a>
 
-**[个人主站 · kaiseriii.tech](https://kaiseriii.tech/)**　·　[项目集 / Projects](https://kaiseriii.tech/projects/)　·　[联系我 / Email](mailto:hello@kaiseriii.me)　·　[GitHub 实验室 / Lab](https://kaiseriiii.github.io/KaiserIIII/)
+**[个人主站 · kaiseriii.tech](https://kaiseriii.tech/)**　·　[一页简历 / Résumé](https://kaiseriii.tech/resume/)　·　[联系我 / Email](mailto:hello@kaiseriii.me)　·　[GitHub 实验室 / Lab](https://kaiseriiii.github.io/KaiserIIII/)
 
 我是**于越**，东北林业大学工程管理本科生，辅修计算机科学与技术。我用 Python 做设备验收和知识检索，用 JavaScript 处理大文件下载，也用 Godot 做联机卡牌游戏。
 
@@ -80,4 +80,4 @@ The demo simulates a PLC timeout on one of three devices. Retest just that devic
 
 </details>
 
-**[kaiseriii.tech](https://kaiseriii.tech/)** · [hello@kaiseriii.me](mailto:hello@kaiseriii.me)
+**[kaiseriii.tech](https://kaiseriii.tech/)** · [项目集 / Projects](https://kaiseriii.tech/projects/) · [hello@kaiseriii.me](mailto:hello@kaiseriii.me)
