@@ -59,7 +59,7 @@ Can you find a case I missed? Edit one JSON example and run the test offline. A 
 ## 更多工程项目 · More engineering work
 
 - **[Construction Cost Analyzer](https://github.com/KaiserIIII/construction-cost-analyzer)** · Python<br>
-  从工程量和单价生成工程量清单，导出时保留计价依据。Build a bill of quantities from measurements and unit rates, with pricing assumptions in the export. [工作台 / UI](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/images/workspace.jpg) · [在线算例 / Interactive example](https://kaiseriii.tech/projects/construction-cost-analyzer/lab/) · [实现 / Case](https://kaiseriiii.github.io/KaiserIIII/?case=cost)
+  从图纸尺寸追到清单总价。在模拟算例里，提前取整会漏掉交接处的扣减，多算 **£154.72**。Follow a footing from dimensions to the final bill. Rounding too early hides an overlap and adds **£154.72** in this worked example. [复现差额 / Replay](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/rounding-replay.md) · [工作台 / UI](https://github.com/KaiserIIII/construction-cost-analyzer/blob/main/docs/images/workspace.jpg) · [在线算例 / Interactive example](https://kaiseriii.tech/projects/construction-cost-analyzer/lab/) · [实现 / Case](https://kaiseriiii.github.io/KaiserIIII/?case=cost)
 - **[WiFiScope](https://github.com/KaiserIIII/WiFiScope)** · Python / Tk<br>
   记录 Wi-Fi 信号，检查 TCP 和 TLS 连接，生成脱敏报告。Map Wi-Fi signal strength, check TCP and TLS connections and export redacted reports. [Windows 便携版 / Download](https://github.com/KaiserIIII/WiFiScope/releases/latest) · [实现 / Case](https://kaiseriiii.github.io/KaiserIIII/?case=wifiscope)
 - **[LangBot Attachment Pipeline](https://github.com/KaiserIIII/langbot-unified-attachment-pipeline)** · SQLite / SHA-256<br>

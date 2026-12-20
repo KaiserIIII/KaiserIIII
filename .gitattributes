@@ -1,0 +1,5 @@
+# Keep the Pages source byte budget identical on Windows and Linux.
+experience/*.html text eol=lf
+experience/*.css  text eol=lf
+experience/*.js   text eol=lf
+experience/*.svg  text eol=lf
