@@ -44,11 +44,17 @@ A dropped first packet could leave a player without their opponent’s card art.
 
 [免费单人试玩 / Solo demo](https://store.steampowered.com/app/5107690/) · [游戏本体 / Full game](https://store.steampowered.com/app/4338300/) · [项目介绍 / Overview](https://kaiseriii.tech/projects/cardcraft/) · [联机设计 / Networking](https://kaiseriiii.github.io/KaiserIIII/?case=cardcraft)
 
-### 试出了不同结果？ · Got a different result?
+### 给我一个反例 · Try a counterexample
 
-欢迎用合成样例告诉我哪一步和预期不同，请隐去私人信息。A small example with synthetic data helps me reproduce the problem and write a regression test.
+哪种情况会让上面的判断出错？改一条 JSON 样例，跑一次离线测试。欢迎直接提交测试，或用虚构数据告诉我哪里和预期不同。
 
-[下载异常 / Downloads](https://github.com/KaiserIIII/videosave/issues/new/choose) · [检索与引用 / Retrieval](https://github.com/KaiserIIII/zhixu/issues/new?template=retrieval.md) · [复测判定 / Retests](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/issues/new?template=acceptance.md)
+Can you find a case I missed? Edit one JSON example and run the test offline. A test-only PR or a short report with synthetic data is welcome.
+
+| 样例 · Example | 运行指南 · First contribution | 反馈 · Report |
+| --- | --- | --- |
+| [分片大小 / Byte ranges](https://github.com/KaiserIIII/videosave/blob/main/tests/fixtures/response-sizes.json) | [VideoSave · Node.js 24](https://github.com/KaiserIIII/videosave/blob/main/CONTRIBUTING.md) | [下载 / Download](https://github.com/KaiserIIII/videosave/issues/new/choose) |
+| [重复命中 / Duplicate hits](https://github.com/KaiserIIII/zhixu/blob/main/tests/fixtures/ranking-cases.json) | [知序 Zhixu · Python 3.13](https://github.com/KaiserIIII/zhixu/blob/main/CONTRIBUTING.md) | [检索 / Retrieval](https://github.com/KaiserIIII/zhixu/issues/new?template=retrieval.md) |
+| [复测故障 / New faults](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/tests/fixtures/scope-cases.json) | [QLDeviceCheck · Python 3.10+](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/blob/main/CONTRIBUTING.md) | [复测 / Retest](https://github.com/KaiserIIII/QLDeviceCheck_Generic_WebUI_Linux/issues/new?template=acceptance.md) |
 
 ## 更多工程项目 · More engineering work
 
